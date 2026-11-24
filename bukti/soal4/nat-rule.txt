@@ -1,0 +1,10 @@
+# iptables -t nat -S POSTROUTING
+-P POSTROUTING ACCEPT
+-A POSTROUTING -s 10.70.0.0/16 -o eth0 -j MASQUERADE
+
+
+# iptables -t nat -L POSTROUTING -v -n
+Chain POSTROUTING (policy ACCEPT 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+   40  3086 MASQUERADE  all  --  *      eth0    10.70.0.0/16         0.0.0.0/0           
+

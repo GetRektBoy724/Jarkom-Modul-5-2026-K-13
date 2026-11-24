@@ -1,0 +1,14 @@
+# Lilith-ping-deb (deb.debian.org) - soal 4
+## resolv.conf
+nameserver 8.8.8.8
+
+## ping
+PING debian.map.fastlydns.net (151.101.66.132) 56(84) bytes of data.
+64 bytes from 151.101.66.132: icmp_seq=1 ttl=51 time=22.0 ms
+64 bytes from 151.101.66.132: icmp_seq=2 ttl=51 time=22.7 ms
+64 bytes from 151.101.66.132: icmp_seq=3 ttl=51 time=22.1 ms
+
+--- debian.map.fastlydns.net ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 22.025/22.282/22.736/0.321 ms
+

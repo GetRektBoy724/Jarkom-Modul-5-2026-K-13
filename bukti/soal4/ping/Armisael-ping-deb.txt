@@ -1,0 +1,14 @@
+# Armisael-ping-deb (deb.debian.org) - soal 4
+## resolv.conf
+nameserver 8.8.8.8
+
+## ping
+PING debian.map.fastlydns.net (151.101.130.132) 56(84) bytes of data.
+64 bytes from 151.101.130.132: icmp_seq=1 ttl=52 time=22.7 ms
+64 bytes from 151.101.130.132: icmp_seq=2 ttl=52 time=22.5 ms
+64 bytes from 151.101.130.132: icmp_seq=3 ttl=52 time=21.5 ms
+
+--- debian.map.fastlydns.net ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 21.529/22.260/22.747/0.526 ms
+

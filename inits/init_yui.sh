@@ -83,7 +83,11 @@ ip route show | grep -q "10.70.0.0/23 via 10.70.4.138" || echo "INIT_FAIL:route-
 ip route show | grep -q "10.70.4.0/27 via 10.70.4.142" || echo "INIT_FAIL:route-10.70.4.0/27"
 ip route show | grep -q "10.70.4.32/28 via 10.70.4.146" || echo "INIT_FAIL:route-10.70.4.32/28"
 
-# 6. status ringkasan
+# 6. DNS (soal 4: node yang memasang paket harus bisa resolve domain)
+printf 'nameserver 8.8.8.8\n' > /etc/resolv.conf
+grep -q "^nameserver 8.8.8.8" /etc/resolv.conf || echo "INIT_FAIL:resolv"
+
+# 7. status ringkasan
 log "ip -br addr:"
 ip -br addr show
 log "ip_forward: $(cat /proc/sys/net/ipv4/ip_forward)"

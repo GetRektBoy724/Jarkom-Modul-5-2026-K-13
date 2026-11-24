@@ -183,7 +183,23 @@ ip route show | grep -q "10.70.4.156/30 via 10.70.4.118" || echo "INIT_FAIL:rout
 ip route show | grep -q "10.70.4.160/29 via 10.70.4.122" || echo "INIT_FAIL:route-10.70.4.160/29"
 ip route show | grep -q "10.70.4.168/30 via 10.70.4.126" || echo "INIT_FAIL:route-10.70.4.168/30"
 
-# 7. status ringkasan
+# 7. DNS (soal 4: node yang memasang paket harus bisa resolve domain)
+printf 'nameserver 8.8.8.8\n' > /etc/resolv.conf
+grep -q "^nameserver 8.8.8.8" /etc/resolv.conf || echo "INIT_FAIL:resolv"
+
+# 8. NAT MASQUERADE (soal 4: pintu keluar tunggal eth0;
+# hanya prefix internal yang diterjemahkan; antar-LAN tidak
+# tersentuh rule ini karena egress bukan eth0; MASQUERADE tahan
+# pergantian IP NAT1 karena membaca IP interface per paket)
+if ! command -v iptables >/dev/null 2>&1; then
+    apt-get update -qq >/dev/null 2>&1 || true
+    DEBIAN_FRONTEND=noninteractive apt-get install -y -qq iptables >/dev/null 2>&1 || true
+fi
+iptables -t nat -C POSTROUTING -o eth0 -s 10.70.0.0/16 -j MASQUERADE 2>/dev/null \
+  || iptables -t nat -A POSTROUTING -o eth0 -s 10.70.0.0/16 -j MASQUERADE
+iptables -t nat -S POSTROUTING | grep -F -- '-s 10.70.0.0/16' | grep -qF -- "MASQUERADE" || echo "INIT_FAIL:nat-masquerade"
+
+# 9. status ringkasan
 log "ip -br addr:"
 ip -br addr show
 log "ip_forward: $(cat /proc/sys/net/ipv4/ip_forward)"

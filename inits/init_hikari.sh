@@ -61,7 +61,11 @@ ip route replace 10.70.3.224/27 via 10.70.4.158
 ip route show | grep -q "^default via 10.70.4.117" || echo "INIT_FAIL:route-default"
 ip route show | grep -q "10.70.3.224/27 via 10.70.4.158" || echo "INIT_FAIL:route-10.70.3.224/27"
 
-# 6. status ringkasan
+# 6. DNS (soal 4: node yang memasang paket harus bisa resolve domain)
+printf 'nameserver 8.8.8.8\n' > /etc/resolv.conf
+grep -q "^nameserver 8.8.8.8" /etc/resolv.conf || echo "INIT_FAIL:resolv"
+
+# 7. status ringkasan
 log "ip -br addr:"
 ip -br addr show
 log "ip_forward: $(cat /proc/sys/net/ipv4/ip_forward)"

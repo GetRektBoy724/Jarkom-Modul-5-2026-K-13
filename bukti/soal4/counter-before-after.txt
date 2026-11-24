@@ -1,0 +1,10 @@
+# counter MASQUERADE sebelum : 48 pkts / 3689 bytes
+# counter MASQUERADE sesudah: 53 pkts / 4109 bytes
+# baca ulang (stabilitas)    : 53 pkts / 4109 bytes
+# delta = 5 flow (5 target x 1 echo request)
+# catatan: counter NAT bertambah per KONEKSI/flow, bukan per paket -
+# NAT diputuskan sekali pada paket pertama tiap koneksi; paket
+# lanjutan diterjemahkan langsung dari entri conntrack.
+# output loop:
+done
+

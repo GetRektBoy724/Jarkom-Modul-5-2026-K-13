@@ -5,22 +5,22 @@
 | 1. | Atik Putri Matulina | 5027251128 |
 | 2. | Muhammad Syihan Zhafiri | 5027251052 |
 
-> Prefix IP Kelompok: `10.70.0.0/16` (K-13) · Platform: **GNS3** (image `ardhptr21/alpinet:latest`) · Tema soal: **Operation Geofront** (17 router, 17 LAN, 16 link antar-router, NAT tunggal di Gendo).
+> Prefix IP Kelompok: `10.70.0.0/16` (K-13) · Controller GNS3: `http://10.4.89.246` (Group A, GNS3 3.0.6) · Image: `ardhptr21/debinet:latest` · Tema soal: Operation Geofront
 
 ## Pembagian Tugas
 
-| Bagian | Pengerja |
+| Soal | Pengerja |
 |---|---|
-| Babak 1 — Membangun Geofront (soal 1–8) | Muhammad Syihan Zhafiri |
-| Babak 2 + 3 + Final — Sabotase, Keamanan, dan Recovery (soal 9–20) | Atik Putri Matulina |
+| 1-8 | Muhammad Syihan Zhafiri |
+| 9-20 | Atik Putri Matulina |
 
 ---
 
-## A. Pengerjaan Babak 1 — Membangun Geofront
+## Soal 1
 
-*Dikerjakan oleh Muhammad Syihan Zhafiri (NRP 5027251052).*
+> Markas sebesar ini dibangun tanpa peta alamat. Bagi prefix IP kelompok dengan VLSM untuk 17 LAN dan 16 link antar-router, urut dari kebutuhan terbesar, tiap subnet memakai prefix terkecil yang muat. Tunjukkan tabel berisi network, prefix, gateway, broadcast, IP terpakai, dan sisa. Tunjukkan pohon IP dengan subnet jalur Dummy-Plug ke Armisael dilingkari, dan jelaskan hitungan satu subnet di laporan.
 
-### Soal 1 — VLSM
+### Konfigurasi
 
 Kebutuhan tiap subnet = jumlah host container + 1 interface gateway router (gateway adalah IP usable pertama). Karena **semua node pada satu switch berada di satu subnet** (glosarium), container-container pada switch yang sama digabung dalam satu subnet LAN. Subnet diurutkan menurun dari kebutuhan terbesar (tie-break: ukuran sama → LAN dulu daripada link → urutan tabel), lalu dialokasikan berurutan dari awal blok `10.70.0.0/16`:
 
@@ -43,51 +43,109 @@ Kebutuhan tiap subnet = jumlah host container + 1 interface gateway router (gate
 | LAN15 | Archive | 10.70.4.96 | /30 | 10.70.4.97 | 10.70.4.99 | 2 | 0 |
 | LAN16 | Intel | 10.70.4.100 | /30 | 10.70.4.101 | 10.70.4.103 | 2 | 0 |
 | LAN17 | Cmd | 10.70.4.104 | /30 | 10.70.4.105 | 10.70.4.107 | 2 | 0 |
-| L1 | Gendo–Yui | 10.70.4.108 | /30 | 10.70.4.109 | 10.70.4.111 | 2 | 0 |
-| L2 | Gendo–Fuyutsuki | 10.70.4.112 | /30 | 10.70.4.113 | 10.70.4.115 | 2 | 0 |
-| L3 | Gendo–Hikari | 10.70.4.116 | /30 | 10.70.4.117 | 10.70.4.119 | 2 | 0 |
-| L4 | Gendo–Asuka | 10.70.4.120 | /30 | 10.70.4.121 | 10.70.4.123 | 2 | 0 |
-| L5 | Gendo–Shigeru | 10.70.4.124 | /30 | 10.70.4.125 | 10.70.4.127 | 2 | 0 |
-| L6 | Gendo–Misato | 10.70.4.128 | /30 | 10.70.4.129 | 10.70.4.131 | 2 | 0 |
-| L7 | Gendo–Kaji | 10.70.4.132 | /30 | 10.70.4.133 | 10.70.4.135 | 2 | 0 |
-| L8 | Yui–Rei | 10.70.4.136 | /30 | 10.70.4.137 | 10.70.4.139 | 2 | 0 |
-| L9 | Yui–Shinji | 10.70.4.140 | /30 | 10.70.4.141 | 10.70.4.143 | 2 | 0 |
-| L10 | Yui–Mari | 10.70.4.144 | /30 | 10.70.4.145 | 10.70.4.147 | 2 | 0 |
-| L11 | Fuyutsuki–Toji | 10.70.4.148 | /30 | 10.70.4.149 | 10.70.4.151 | 2 | 0 |
-| L12 | Fuyutsuki–Maya | 10.70.4.152 | /30 | 10.70.4.153 | 10.70.4.155 | 2 | 0 |
-| L13 | Hikari–Kaworu | 10.70.4.156 | /30 | 10.70.4.157 | 10.70.4.159 | 2 | 0 |
-| L14 | Asuka–Kensuke | 10.70.4.160 | /30 | 10.70.4.161 | 10.70.4.163 | 2 | 0 |
-| L15 | Asuka–Ritsuko | 10.70.4.164 | /30 | 10.70.4.165 | 10.70.4.167 | 2 | 0 |
-| L16 | Shigeru–Makoto | 10.70.4.168 | /30 | 10.70.4.169 | 10.70.4.171 | 2 | 0 |
+| L1 | Gendo-Yui | 10.70.4.108 | /30 | 10.70.4.109 | 10.70.4.111 | 2 | 0 |
+| L2 | Gendo-Fuyutsuki | 10.70.4.112 | /30 | 10.70.4.113 | 10.70.4.115 | 2 | 0 |
+| L3 | Gendo-Hikari | 10.70.4.116 | /30 | 10.70.4.117 | 10.70.4.119 | 2 | 0 |
+| L4 | Gendo-Asuka | 10.70.4.120 | /30 | 10.70.4.121 | 10.70.4.123 | 2 | 0 |
+| L5 | Gendo-Shigeru | 10.70.4.124 | /30 | 10.70.4.125 | 10.70.4.127 | 2 | 0 |
+| L6 | Gendo-Misato | 10.70.4.128 | /30 | 10.70.4.129 | 10.70.4.131 | 2 | 0 |
+| L7 | Gendo-Kaji | 10.70.4.132 | /30 | 10.70.4.133 | 10.70.4.135 | 2 | 0 |
+| L8 | Yui-Rei | 10.70.4.136 | /30 | 10.70.4.137 | 10.70.4.139 | 2 | 0 |
+| L9 | Yui-Shinji | 10.70.4.140 | /30 | 10.70.4.141 | 10.70.4.143 | 2 | 0 |
+| L10 | Yui-Mari | 10.70.4.144 | /30 | 10.70.4.145 | 10.70.4.147 | 2 | 0 |
+| L11 | Fuyutsuki-Toji | 10.70.4.148 | /30 | 10.70.4.149 | 10.70.4.151 | 2 | 0 |
+| L12 | Fuyutsuki-Maya | 10.70.4.152 | /30 | 10.70.4.153 | 10.70.4.155 | 2 | 0 |
+| L13 | Hikari-Kaworu | 10.70.4.156 | /30 | 10.70.4.157 | 10.70.4.159 | 2 | 0 |
+| L14 | Asuka-Kensuke | 10.70.4.160 | /30 | 10.70.4.161 | 10.70.4.163 | 2 | 0 |
+| L15 | Asuka-Ritsuko | 10.70.4.164 | /30 | 10.70.4.165 | 10.70.4.167 | 2 | 0 |
+| L16 | Shigeru-Makoto | 10.70.4.168 | /30 | 10.70.4.169 | 10.70.4.171 | 2 | 0 |
 
-Total: **33 subnet** (17 LAN + 16 link antar-router) dengan total pemakaian **1003 IP**; seluruh alokasi berada di dalam `10.70.0.0/21` sehingga sisa blok `10.70.8.0/21` masih tersedia (tidak dipakai).
+Total: **33 subnet** (17 LAN + 16 link antar-router) dengan total pemakaian **1003 IP**; seluruh alokasi berada di dalam `10.70.0.0/21`.
 
 Contoh perhitungan satu subnet (Garden): kebutuhan = 14 host Garden-Staff + 1 gateway router = 15 IP. Prefix `/28` hanya menyediakan 14 IP usable (15 > 14), sehingga dipilih `/27` (30 IP usable), dengan gateway `10.70.4.1` dan broadcast `10.70.4.31`.
 
-Pohon pembagian IP:
+### Verifikasi
+
+Pohon pembagian IP dihasilkan dari binary splitting blok `10.70.0.0/16` hingga diperoleh blok terkecil yang menampung kebutuhan tiap subnet. Lingkaran merah menandai subnet jalur **Dummy-Plug → Armisael** (Dummy-Plug di Lab → Ritsuko → Asuka → Gendo → Shigeru → Armisael di Monolith), yaitu `LAN9 (10.70.4.48/29)`, `L15 (10.70.4.164/30)`, `L4 (10.70.4.120/30)`, `L5 (10.70.4.124/30)`, dan `LAN13 (10.70.4.80/29)`:
 
 ![pohon-vlsm](assets/pohon-vlsm-modul5.png)
 
-Pohon dihasilkan dari binary splitting blok `10.70.0.0/16` hingga diperoleh blok terkecil yang menampung kebutuhan tiap subnet. Lingkaran merah menandai subnet jalur **Dummy-Plug → Armisael** (Dummy-Plug di Lab → Ritsuko → Asuka → Gendo → Shigeru → Armisael di Monolith), yaitu `LAN9 (10.70.4.48/29)`, `L15 (10.70.4.164/30)`, `L4 (10.70.4.120/30)`, `L5 (10.70.4.124/30)`, dan `LAN13 (10.70.4.80/29)`.
+Alokasi diverifikasi programatik: 33 leaf pohon identik dengan tabel, 0 tumpang-tindih antar subnet, minimality tiap prefix diperiksa dua arah (prefix muat dan `/p+1` tidak muat). Tabel lengkap beserta IP per node ada di [spreadsheet Modul 5 - Operation Geofront - K-13](https://docs.google.com/spreadsheets/d/1MhwS-NdOhFuMhcFcdckIFui4IpnK9L1RyFxM_VXH_7U).
 
-Tabel lengkap beserta IP per node ada di [spreadsheet Modul 5 - Operation Geofront - K-13](https://docs.google.com/spreadsheets/d/1MhwS-NdOhFuMhcFcdckIFui4IpnK9L1RyFxM_VXH_7U).
+## Soal 2
 
-### Soal 2 — Topologi dan IP
+> Geofront gelap gulita: pasang semua node di GNS3 sesuai topologi. Beri IP ke tiap interface router sesuai soal 1, lalu aktifkan IP forwarding di semua router. Hanya Gendo yang terhubung ke NAT1 dan mendapat alamat lewat DHCP. Tunjukkan ip -br di tiap router dan ping dua ujung tiap link router ke router.
 
-Topologi dibangun di GNS3 sesuai `topo_5.png`: **17 router** docker (`ardhptr21/debinet:latest`), **17 Ethernet switch**, **25 container host**, dan **NAT1** yang hanya terhubung ke Gendo. Posisi seluruh 60 node dipetakan blob-per-blob dari gambar soal sehingga tata letak kanvas identik dengan foto; total **59 link** (16 antar-router, 17 router-switch, 25 host-switch, 1 Gendo–NAT).
+### Konfigurasi
 
-Setiap router dikonfigurasi melalui `/root/init.sh` masing-masing (lihat [`inits/`](inits)) yang berisi: hostname, seluruh alamat interface sesuai tabel Soal 1, penerapan live yang idempoten (`ip link set up` + `ip addr replace`), dan **ip_forward = 1 di semua router**. Image debinet menjalankan ulang `/root/init.sh` pada setiap boot, sehingga konfigurasi persisten.
+Topologi dibangun sesuai `topo_5.png`: **17 router** docker (`ardhptr21/debinet:latest`), **17 Ethernet switch**, **25 container host**, dan **NAT1** yang hanya terhubung ke Gendo. Posisi seluruh 60 node dipetakan blob-per-blob dari gambar soal sehingga tata letak kanvas identik dengan foto; total **59 link** (16 antar-router, 17 router-switch, 25 host-switch, 1 Gendo-NAT):
 
-Gendo mendapat alamat eth0 dari **DHCP NAT1**. Ada dua rintangan yang diatasi di script init (blok dhcp):
+```
+NAT1 -> Gendo eth0 (WAN, DHCP)
+Gendo eth1 -> Switch-Cmd -> Tokyo3-Core
+Gendo eth2..eth8 -> Yui, Fuyutsuki, Hikari, Asuka, Shigeru, Misato, Kaji
+Yui   eth1 -> Switch-Hangar (Hangar-Crew)   | Yui   eth2-4 -> Rei, Shinji, Mari
+Rei   eth1 -> Switch-Quarters (Quarters)    | Shinji eth1 -> Switch-Garden (Garden-Staff)
+Mari  eth1 -> Switch-Dock (Dock-Crew)       | Fuyutsuki eth1 -> Switch-Terminal (3 MAGI)
+Fuyutsuki eth2 -> Toji   | Fuyutsuki eth3 -> Maya
+Toji  eth1 -> Switch-Dogma (Lilith, Adam)   | Maya  eth1 -> Switch-Medic (Medic-Bay, Pen-Pen)
+Hikari eth1 -> Switch-Comm (Comm-Net)       | Hikari eth2 -> Kaworu
+Kaworu eth1 -> Switch-Relay (Relay-Node)    | Asuka eth1 -> Switch-Archive (Archive-Vault)
+Asuka eth2 -> Kensuke | Asuka eth3 -> Ritsuko
+Kensuke eth1 -> Switch-Bunker (Sachiel)     | Ritsuko eth1 -> Switch-Lab (Entry-Plug, Dummy-Plug)
+Shigeru eth1 -> Switch-Monolith (Zeruel, Armisael) | Shigeru eth2 -> Makoto
+Makoto eth1 -> Switch-Radar (Radar-Array)   | Misato eth1 -> Switch-Cage (Unit-01/02/00)
+Kaji  eth1 -> Switch-Intel (Spy)
+```
+
+![topologi](assets/soal2-topologi.png)
+
+Setiap router dikonfigurasi melalui `/root/init.sh` masing-masing (lihat [`inits/`](inits), diterapkan lewat `../inits/push_init_scripts.py`): hostname, seluruh alamat interface sesuai tabel Soal 1, penerapan live yang idempoten (`ip link set up` + `ip addr replace`), dan **ip_forward = 1 di semua router**. Image debinet menjalankan ulang `/root/init.sh` pada setiap boot sehingga konfigurasi persisten. Contoh blok interface pada Yui (eth0 ke Gendo, eth1 LAN Hangar, eth2-eth4 ke Rei/Shinji/Mari):
+
+```sh
+ip link set eth0 up
+ip addr replace 10.70.4.110/30 dev eth0
+ip addr replace 10.70.3.1/25    dev eth1
+ip addr replace 10.70.4.137/30  dev eth2
+ip addr replace 10.70.4.141/30  dev eth3
+ip addr replace 10.70.4.145/30  dev eth4
+sysctl -w net.ipv4.ip_forward=1
+```
+
+Gendo mendapat alamat eth0 dari **DHCP NAT1**. Ada dua rintangan yang diatasi di blok dhcp init (lihat komentar pada [`inits/gen_init_scripts.py`](../inits/gen_init_scripts.py)):
 
 1. debinet tidak membawa klien DHCP apa pun (`udhcpc`/`dhclient` tidak ada) → `isc-dhcp-client` di-bootstrap lewat `apt-get` terlebih dahulu.
 2. Saat pengerjaan, dnsmasq pada jaringan `virbr0` di host GNS3 sempat mati untuk seluruh kelas (153 DHCPDISCOVER dari 6 MAC berbeda, 0 OFFER) → script memakai fallback statis `192.168.122.50/24` (di luar pool DHCP `.100`–`.254`, tidak mungkin bentrok) dan **otomatis berpindah ke lease DHCP asli begitu host diperbaiki** — setelah dnsmasq hidup kembali, Gendo kembali menerima lease murni dari NAT1.
 
-Verifikasi (`bukti/soal2/`): `ip -br addr` + status `ip_forward` tersimpan untuk 17 router (`ipbr/`), dan ping **dua ujung tiap link router-ke-router** berhasil **16/16 link, 32/32 ping dua arah** (`ping/`, ringkasan di `ringkasan-verifikasi.md`).
+### Verifikasi
 
-### Soal 3 — Routing Statis
+`ip -br addr` + status `ip_forward` tiap router tersimpan di [`bukti/soal2/ipbr/`](bukti/soal2/ipbr) (17 file); contoh tampilan `ip -br` Gendo (9 interface, eth0 lease DHCP `192.168.122.59`):
 
-Routing statis minimal sesuai ketentuan: router selain Gendo cukup **satu default route ke atas + rute untuk subnet di bawahnya**; Gendo memakai default ke NAT1 (dari DHCP). Total **48 entri**: 23 static di Gendo, 8 rute subnet di router cabang (Yui 3, Fuyutsuki 2, Asuka 2, Shigeru 1), dan 17 default route.
+![gendo ip](assets/soal2-gendo-ip.png)
+
+Contoh `ip -br` pada Yui dan Makoto (ujung rantai cabang):
+
+![yui ip](assets/soal2-yui-ip.png)
+
+![makoto ip](assets/soal2-makoto-ip.png)
+
+Ping **dua ujung tiap link router-ke-router** berhasil **16/16 link, 32/32 ping dua arah** (`bukti/soal2/ping/`, ringkasan di [`bukti/soal2/ringkasan-verifikasi.md`](bukti/soal2/ringkasan-verifikasi.md)). Contoh bukti ping pada L1 (Gendo-Yui) dan L16 (Shigeru-Makoto, ujung cabang):
+
+![ping L1](assets/soal2-ping-L1.png)
+
+![ping L16](assets/soal2-ping-L16.png)
+
+Status `ip_forward` = 1 pada seluruh router terbaca dari output init tiap node (tanpa `INIT_FAIL`):
+
+![ip forward](assets/soal2-ipforward.png)
+
+## Soal 3
+
+> Hubungkan semua subnet dengan routing statis dan jumlah rute sesedikit mungkin. Router selain Gendo cukup punya satu default route ke atas dan rute untuk subnet di bawahnya. Gendo memakai default route ke NAT1. Subnet satu cabang yang bisa digabung tepat menjadi satu CIDR harus diringkas. Untuk soal 3-5, beri IP dan gateway sementara pada node uji. Buktikan Armisael bisa ping ke Lilith, Sachiel, dan Comm-Net.
+
+### Konfigurasi
+
+Routing statis minimal: router selain Gendo cukup **satu default route ke atas + rute untuk subnet di bawahnya**; Gendo memakai default ke NAT1 (dari DHCP, tidak ditambah static). Total **48 entri**: 23 static di Gendo, 8 rute subnet di router cabang (Yui 3, Fuyutsuki 2, Asuka 2, Shigeru 1), dan 17 default route.
 
 Ringkasan CIDR yang wajib (subnet satu cabang yang tepat menjadi satu CIDR):
 
@@ -96,97 +154,276 @@ Ringkasan CIDR yang wajib (subnet satu cabang yang tepat menjadi satu CIDR):
 | Shigeru | LAN13 Monolith `10.70.4.80/29` + LAN14 Radar `10.70.4.88/29` | `10.70.4.80/28` → Shigeru |
 | Asuka | L14 `10.70.4.160/30` + L15 `10.70.4.164/30` | `10.70.4.160/29` → Asuka |
 
-Subnet lain tidak dapat digabung tepat menjadi satu CIDR per cabang (alokasi VLSM menurut tie-break soal membuat subnet antar-cabang berinterspersi), sehingga tetap rute spesifik.
+Subnet lain tidak dapat digabung tepat menjadi satu CIDR per cabang (alokasi VLSM menurut tie-break soal membuat subnet antar-cabang berinterspersi), sehingga tetap rute spesifik. Blok rute pada init Gendo (23 rute; next-hop = IP router tingkat-1 di link Gendo, mis. Medic/Dogma/L11/L12 via Fuyutsuki `10.70.4.114`):
 
-Pelukan teknis yang diatasi: `ip route replace` **menolak next-hop yang belum terjangkau** saat route dibuat, sehingga next-hop Gendo untuk subnet di bawah router tingkat-2 (Garden, Dock, Medic, Dogma, link L8–L16) harus menunjuk **IP router tingkat-1** (Yui/Fuyutsuki/Hikari) yang terhubung langsung, bukan IP link yang lebih dalam; `via <IP sendiri>` juga menghasilkan forwarding rusak (kernel menerimanya lewat tabel local). Tabel lengkap dan per-router ada di [`bukti/soal3/rute/`](bukti/soal3/rute).
+```sh
+ip route replace 10.70.0.0/23   via 10.70.4.110   # LAN1  via Yui
+ip route replace 10.70.2.0/24   via 10.70.4.118   # LAN2  via Hikari
+ip route replace 10.70.3.192/27 via 10.70.4.114   # LAN5  via Fuyutsuki
+ip route replace 10.70.4.72/29  via 10.70.4.114   # LAN12 via Fuyutsuki
+ip route replace 10.70.4.80/28  via 10.70.4.126   # ringkasan LAN13+LAN14 via Shigeru
+ip route replace 10.70.4.160/29 via 10.70.4.122   # ringkasan L14+L15 via Asuka
+...
+```
 
-Untuk soal 3–5 dipakai **IP sementara** pada node uji (IP permanen di soal 6): Armisael `10.70.4.83/29`, Lilith `10.70.4.74/29`, Sachiel `10.70.3.130/26`, Comm-Net `10.70.2.2/24` — masing-masing terverifikasi ping ke gateway-nya.
+Untuk soal 3-5 dipakai **IP sementara** pada node uji (IP permanen di soal 6): Armisael `10.70.4.83/29`, Lilith `10.70.4.74/29`, Sachiel `10.70.3.130/26`, Comm-Net `10.70.2.2/24` — masing-masing terverifikasi ping ke gateway-nya.
 
-Bukti (`bukti/soal3/`): Armisael berhasil ping ke **Lilith, Sachiel, dan Comm-Net** (3/3 wajib) plus arah balik (3/3) — total 6/6 ping lintas cabang (`ping/`), dan `ip route show` 17 router terverifikasi cocok dengan tabel rute (`rute/`).
+### Verifikasi
 
-### Soal 4 — NAT
+`ip route show` seluruh 17 router terverifikasi cocok dengan tabel rute (48/48 entri, termasuk kedua ringkasan CIDR) — [`bukti/soal3/rute/`](bukti/soal3/rute). Contoh tabel Gendo (23 static + default DHCP) dan Rei (leaf: hanya default):
+
+![gendo route](assets/soal3-gendo-route.png)
+
+![rei route](assets/soal3-rei-route.png)
+
+Armisael berhasil ping ke **Lilith, Sachiel, dan Comm-Net** (3/3 wajib) plus arah balik (3/3) — total 6/6 ping lintas cabang ([`bukti/soal3/ping/`](bukti/soal3/ping)):
+
+![armisael lilith](assets/soal3-armisael-lilith.png)
+
+![armisael sachiel](assets/soal3-armisael-sachiel.png)
+
+![armisael commnet](assets/soal3-armisael-commnet.png)
+
+## Soal 4
+
+> Beri seluruh jaringan akses internet lewat Gendo. Konfigurasi tidak boleh perlu diubah saat IP NAT1 berganti. Hanya traffic dari prefix internal yang diterjemahkan, traffic antar-LAN tetap membawa alamat asli. Node yang memasang paket harus bisa resolve nama domain. Buktikan ping 8.8.8.8 dan ping deb.debian.org dari Armisael dan Lilith, dan tunjukkan counter rule NAT.
+
+### Konfigurasi
+
+Pintu keluar tunggal adalah Gendo: rule NAT pada `/root/init.sh` Gendo (diterapkan lewat gen + pusher):
+
+```sh
+iptables -t nat -C POSTROUTING -o eth0 -s 10.70.0.0/16 -j MASQUERADE 2>/dev/null \
+  || iptables -t nat -A POSTROUTING -o eth0 -s 10.70.0.0/16 -j MASQUERADE
+```
+
+Dua ketentuan soal terpenuhi oleh bentuk rule ini:
+
+1. **Tahan pergantian IP NAT1** — memakai `MASQUERADE` (bukan SNAT dengan IP eksplisit) sehingga alamat sumber dibaca dari interface `eth0` pada setiap koneksi; default route ke NAT1 sendiri dirawat otomatis oleh `dhclient`. Konfigurasi tidak perlu disentuh saat lease berubah.
+2. **Hanya prefix internal yang diterjemahkan** — rule ter-scope `-s 10.70.0.0/16 -o eth0`; traffic antar-LAN keluar lewat interface lain sehingga tidak pernah menyentuh rule ini dan tetap membawa alamat asli pengirim.
+
+Resolusi nama domain: semua router (blok init `# DNS (soal 4)`) dan keempat host uji (init host: Armisael, Lilith, Sachiel, Comm-Net) menulis `/etc/resolv.conf` berisi `nameserver 8.8.8.8` — query DNS keluar lewat NAT sama seperti traffic lain, tanpa resolver tambahan.
+
+### Verifikasi
+
+Rule terverifikasi tepat satu dan ter-scope (`bukti/soal4/nat-rule.txt`):
+
+```
+-A POSTROUTING -s 10.70.0.0/16 -o eth0 -j MASQUERADE
+```
+
+`ping 8.8.8.8` dan `ping deb.debian.org` dari **Armisael dan Lilith** berhasil 4/4 (bukti ping + isi `resolv.conf` di [`bukti/soal4/ping/`](bukti/soal4/ping)):
+
+![armisael ping 8](assets/soal4-armisael-ping-8.png)
+
+![lilith ping deb](assets/soal4-lilith-ping-deb.png)
+
+Counter rule NAT (`bukti/soal4/counter-before-after.txt`): setelah lima koneksi terpisah (ping satu paket ke 5 target DNS publik berbeda) counter MASQUERADE naik **+5** dan stabil pada baca ulang.
+
+Catatan semantik yang diverifikasi forensik (tcpdump pada eth0 Gendo): masquerade bekerja **per paket** (seluruh echo request keluar dengan sumber `192.168.122.59` dan terbalas), namun **counter rule bertambah per koneksi** — NAT di netfilter diputuskan sekali pada paket pertama tiap koneksi; paket lanjutan diterjemahkan langsung dari entri conntrack tanpa melewati rule lagi. Karena itu pengujian counter memakai flow terpisah, bukan `ping -c N` tunggal (satu proses ping = satu ICMP id = satu flow).
+
+## Soal 5
+
+> Di Gendo, ubah policy INPUT dan FORWARD menjadi DROP. Izinkan: balasan koneksi yang sudah ada, traffic internal ke internet, traffic antar-LAN, dan traffic internal ke Gendo sendiri. Loopback dan DHCP dari NAT1 tetap jalan. Koneksi baru dari sisi NAT1 tidak boleh masuk. Semuanya ditulis di gendo.sh.
+
+### Konfigurasi
 
 *(akan diisi)*
 
-### Soal 5 — Firewall Gendo
+### Verifikasi
 
 *(akan diisi)*
 
-### Soal 6 — IP Statis Semua Node
+## Soal 6
+
+> Beri IP statis dan gateway ke semua node non-router sesuai aturan alamat di glosarium, persisten setelah restart. Tunjukkan ip -br dan ping ke gateway di Unit-01.
+
+### Konfigurasi
 
 *(akan diisi)*
 
-### Soal 7 — Listener MAGI
+### Verifikasi
 
 *(akan diisi)*
 
-### Soal 8 — Layanan Pen-Pen dan Tokyo3-Core
+## Soal 7
+
+> Pasang iptables dan netcat-traditional lewat /root/<nama>.sh, lalu nyalakan listener sesuai port di glosarium (Casper 5000, Balthasar 5000+5001, Melchior 5000). Dari Lilith, kirim pesan ke ketiganya dan ke port 5001 Balthasar.
+
+### Konfigurasi
+
+*(akan diisi)*
+
+### Verifikasi
+
+*(akan diisi)*
+
+## Soal 8
+
+> Koneksi ke port 80 dijawab Welcome to {hostname}; port 8080 Tokyo3-Core dijawab syifa imutz. Port yang tidak dilayani (mis. 22) langsung gagal, bukan menggantung.
+
+### Konfigurasi
+
+*(akan diisi)*
+
+### Verifikasi
+
+*(akan diisi)*
+
+## Soal 9
+
+> Jalankan break_routing.sh di Shigeru. Lilith tidak mendapat jawaban dari Armisael, padahal Armisael masih bisa ping gateway-nya sendiri. Temukan penyebab, perbaiki, dan jelaskan.
+
+### Konfigurasi
+
+*(akan diisi)*
+
+### Verifikasi
+
+*(akan diisi)*
+
+## Soal 10
+
+> Jalankan break_nat.sh di Misato dan di Gendo. Cage tidak bisa ping 8.8.8.8 padahal Spy baik-baik saja dan ping Cage ke Lilith normal. Jelaskan kenapa Cage terdampak tapi Intel tidak, dan sebutkan di router mana alamat sumber diterjemahkan.
+
+### Konfigurasi
+
+*(akan diisi)*
+
+### Verifikasi
+
+*(akan diisi)*
+
+## Soal 11
+
+> Casper tidak boleh di-ping siapa pun (termasuk tetangga satu switch), tapi Casper boleh mem-ping keluar dan layanan TCP 5000 tetap hidup.
+
+### Konfigurasi
+
+*(akan diisi)*
+
+### Verifikasi
+
+*(akan diisi)*
+
+## Soal 12
+
+> Jalankan break_fw.sh di Magi-Casper. Casper tidak bisa ping 8.8.8.8, tidak bisa apt-get update, Unit-00 tidak bisa nc ke TCP 5000. Perbaiki tanpa membatalkan hardening: policy INPUT tetap DROP.
+
+### Konfigurasi
+
+*(akan diisi)*
+
+### Verifikasi
+
+*(akan diisi)*
+
+## Soal 13
+
+> Hanya Casper dan semua Pilot yang boleh menyambung TCP 5000/5001 Balthasar; node lain ditolak seketika. Balthasar tetap harus bisa ping 8.8.8.8.
+
+### Konfigurasi
+
+*(akan diisi)*
+
+### Verifikasi
+
+*(akan diisi)*
+
+## Soal 14
+
+> Pen-Pen hanya bisa dihubungi sesuai jadwal: Pilot 08.00-16.00 Senin-Jumat, Staf Geofront 17.00-23.00 tiap hari, Terduga Dummy System tidak pernah, Lainnya bebas. Jadwal sebagai variabel di awal script; iptables membaca UTC (WIB-7).
+
+### Konfigurasi
+
+*(akan diisi)*
+
+### Verifikasi
+
+*(akan diisi)*
+
+## Soal 15
+
+> Batasi Tokyo3-Core menjawab maksimal 5 ping per detik, buang kelebihannya, tanpa mengganggu ping di bawah batas dan ping keluar Tokyo3-Core.
+
+### Konfigurasi
+
+*(akan diisi)*
+
+### Verifikasi
+
+*(akan diisi)*
+
+## Soal 16
+
+> Setiap koneksi TCP dari Dummy-Plug ke port 22, 23, 3306 Tokyo3-Core dicatat dengan prefix SCAN-NERV: lalu ditolak seketika. Port 80 dan 8080 tetap bisa diakses.
+
+### Konfigurasi
+
+*(akan diisi)*
+
+### Verifikasi
+
+*(akan diisi)*
+
+## Soal 17
+
+> Di Fuyutsuki, alihkan setiap koneksi TCP dari Magi-Casper ke Zeruel supaya sampai di Pen-Pen tanpa Casper sadar; balasan tetap terlihat dari Zeruel. Ping tidak dialihkan. Tunjukkan tabel conntrack.
+
+### Konfigurasi
+
+*(akan diisi)*
+
+### Verifikasi
+
+*(akan diisi)*
+
+## Soal 18
+
+> Di Shigeru: node dalam zona Monolith+Radar boleh memulai koneksi ke mana saja; node luar tidak boleh memulai koneksi masuk, kecuali ping dari subnet Terminal. Tolak berdasarkan arah datang dari sisi Shigeru yang menghadap Gendo.
+
+### Konfigurasi
+
+*(akan diisi)*
+
+### Verifikasi
+
+*(akan diisi)*
+
+## Soal 19
+
+> Blokir semua lalu lintas masuk dan keluar Armisael, termasuk ke gateway dan tetangga satu switch, tanpa menghukum Zeruel. Isolasi dikerjakan di Shigeru, bukan di dalam Armisael.
+
+### Konfigurasi
+
+*(akan diisi)*
+
+### Verifikasi
+
+*(akan diisi)*
+
+## Soal 20
+
+> Pilih tiga node (minimal satu router): simpan rule dengan iptables-save ke /root/<nama>.rules, flush semua rule + rute, pulihkan dengan iptables-restore + /root/<nama>.sh, ulangi dua kali tanpa dobel. Hasil sama dan node berfungsi.
+
+### Konfigurasi
+
+*(akan diisi)*
+
+### Verifikasi
 
 *(akan diisi)*
 
 ---
 
-## B. Pengerjaan Babak 2, 3, dan Final — Sabotase, Keamanan, dan Recovery
+## Struktur Repository
 
-*Dikerjakan oleh Atik Putri Matulina (NRP 5027251128).*
-
-### Soal 9 — break_routing.sh
-
-*(akan diisi)*
-
-### Soal 10 — break_nat.sh
-
-*(akan diisi)*
-
-### Soal 11 — Casper Hantu
-
-*(akan diisi)*
-
-### Soal 12 — break_fw.sh
-
-*(akan diisi)*
-
-### Soal 13 — Brankas Balthasar
-
-*(akan diisi)*
-
-### Soal 14 — Jadwal Pen-Pen
-
-*(akan diisi)*
-
-### Soal 15 — Limit Ping Tokyo3-Core
-
-*(akan diisi)*
-
-### Soal 16 — Log SCAN-NERV
-
-*(akan diisi)*
-
-### Soal 17 — DNAT Fuyutsuki
-
-*(akan diisi)*
-
-### Soal 18 — Zona Monolith dan Radar
-
-*(akan diisi)*
-
-### Soal 19 — Isolasi Armisael
-
-*(akan diisi)*
-
-### Soal 20 — Uji Kebakaran Geofront
-
-*(akan diisi)*
-
----
-
-## C. Deliverables
-
-| Berkas | Keterangan |
+| Jalur | Isi |
 |---|---|
-| `assets/pohon-vlsm-modul5.png` | Pohon pembagian IP VLSM (jalur Dummy-Plug → Armisael dilingkari) |
-| `inits/` | Init script tiap router (`/root/init.sh`): IP, forwarding, rute statis |
-| `bukti/soal2/` | Inventori, `ip -br` + ip_forward 17 router, ping 2 ujung 16 link |
-| `bukti/soal3/` | `ip route show` 17 router, IP sementara node uji, bukti ping Armisael |
-| `gns3/K-13-MODUL-5.gns3project` | Export project GNS3 *(menyusul)* |
-| Template spreadsheet | [Modul 5 - Operation Geofront - K-13](https://docs.google.com/spreadsheets/d/1MhwS-NdOhFuMhcFcdckIFui4IpnK9L1RyFxM_VXH_7U) |
+| `assets/` | Pohon VLSM dan screenshot bukti tiap soal (`soalN-*.png`) |
+| `inits/` | Init script setiap node (`/root/init.sh`); generator & pusher ada di `Praktikum Modul 5/inits/` di luar repo |
+| `bukti/soal2/` | Inventori topologi, `ip -br` + ip_forward 17 router, ping 2 ujung 16 link |
+| `bukti/soal3/` | `ip route show` 17 router (48 rute terverifikasi), IP sementara node uji, 6 ping bukti |
+| `bukti/soal4/` | Rule NAT Gendo, ping internet/DNS Armisael & Lilith, counter MASQUERADE per flow |
+| `gns3/` | Export project GNS3 *(menyusul di akhir pengerjaan)* |
+| Spreadsheet | [Modul 5 - Operation Geofront - K-13](https://docs.google.com/spreadsheets/d/1MhwS-NdOhFuMhcFcdckIFui4IpnK9L1RyFxM_VXH_7U) |
