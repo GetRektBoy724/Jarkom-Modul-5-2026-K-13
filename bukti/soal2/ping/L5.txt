@@ -1,0 +1,21 @@
+# L5: Gendo(10.70.4.125) <-> Shigeru(10.70.4.126)
+
+## dari Gendo ke 10.70.4.126
+PING 10.70.4.126 (10.70.4.126) 56(84) bytes of data.
+64 bytes from 10.70.4.126: icmp_seq=1 ttl=64 time=0.572 ms
+64 bytes from 10.70.4.126: icmp_seq=2 ttl=64 time=0.327 ms
+
+--- 10.70.4.126 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1029ms
+rtt min/avg/max/mdev = 0.327/0.449/0.572/0.122 ms
+
+
+## dari Shigeru ke 10.70.4.125
+PING 10.70.4.125 (10.70.4.125) 56(84) bytes of data.
+64 bytes from 10.70.4.125: icmp_seq=1 ttl=64 time=0.469 ms
+64 bytes from 10.70.4.125: icmp_seq=2 ttl=64 time=0.314 ms
+
+--- 10.70.4.125 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1026ms
+rtt min/avg/max/mdev = 0.314/0.391/0.469/0.077 ms
+

@@ -1,0 +1,4 @@
+# ip route show - Ritsuko (soal 3)
+default via 10.70.4.165 dev eth0 
+10.70.4.48/29 dev eth1 proto kernel scope link src 10.70.4.49 
+10.70.4.164/30 dev eth0 proto kernel scope link src 10.70.4.166

@@ -1,0 +1,21 @@
+# L10: Yui(10.70.4.145) <-> Mari(10.70.4.146)
+
+## dari Yui ke 10.70.4.146
+PING 10.70.4.146 (10.70.4.146) 56(84) bytes of data.
+64 bytes from 10.70.4.146: icmp_seq=1 ttl=64 time=0.570 ms
+64 bytes from 10.70.4.146: icmp_seq=2 ttl=64 time=0.279 ms
+
+--- 10.70.4.146 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1027ms
+rtt min/avg/max/mdev = 0.279/0.424/0.570/0.145 ms
+
+
+## dari Mari ke 10.70.4.145
+PING 10.70.4.145 (10.70.4.145) 56(84) bytes of data.
+64 bytes from 10.70.4.145: icmp_seq=1 ttl=64 time=0.276 ms
+64 bytes from 10.70.4.145: icmp_seq=2 ttl=64 time=0.282 ms
+
+--- 10.70.4.145 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1023ms
+rtt min/avg/max/mdev = 0.276/0.279/0.282/0.003 ms
+

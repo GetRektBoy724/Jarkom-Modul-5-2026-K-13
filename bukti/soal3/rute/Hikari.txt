@@ -1,0 +1,16 @@
+# ip route show - Hikari (soal 3)
+default via 10.70.4.117 dev eth0 
+10.70.2.0/24 dev eth1 proto kernel scope link src 10.70.2.1 
+10.70.3.224/27 via 10.70.4.158 dev eth2 
+10.70.4.116/30 dev eth0 proto kernel scope link src 10.70.4.118 
+10.70.4.156/30 dev eth2 proto kernel scope link src 10.70.4.157 
+
+--- output apply ---
+[routes:hikari] ip route:
+default via 10.70.4.117 dev eth0 
+10.70.2.0/24 dev eth1 proto kernel scope link src 10.70.2.1 
+10.70.3.224/27 via 10.70.4.158 dev eth2 
+10.70.4.116/30 dev eth0 proto kernel scope link src 10.70.4.118 
+10.70.4.156/30 dev eth2 proto kernel scope link src 10.70.4.157 
+[routes:hikari] done.
+

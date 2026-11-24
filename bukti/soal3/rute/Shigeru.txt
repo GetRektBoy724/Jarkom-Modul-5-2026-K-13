@@ -1,0 +1,16 @@
+# ip route show - Shigeru (soal 3)
+default via 10.70.4.125 dev eth0 
+10.70.4.80/29 dev eth1 proto kernel scope link src 10.70.4.81 
+10.70.4.88/29 via 10.70.4.170 dev eth2 
+10.70.4.124/30 dev eth0 proto kernel scope link src 10.70.4.126 
+10.70.4.168/30 dev eth2 proto kernel scope link src 10.70.4.169 
+
+--- output apply ---
+[routes:shigeru] ip route:
+default via 10.70.4.125 dev eth0 
+10.70.4.80/29 dev eth1 proto kernel scope link src 10.70.4.81 
+10.70.4.88/29 via 10.70.4.170 dev eth2 
+10.70.4.124/30 dev eth0 proto kernel scope link src 10.70.4.126 
+10.70.4.168/30 dev eth2 proto kernel scope link src 10.70.4.169 
+[routes:shigeru] done.
+

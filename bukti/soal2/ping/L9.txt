@@ -1,0 +1,21 @@
+# L9: Yui(10.70.4.141) <-> Shinji(10.70.4.142)
+
+## dari Yui ke 10.70.4.142
+PING 10.70.4.142 (10.70.4.142) 56(84) bytes of data.
+64 bytes from 10.70.4.142: icmp_seq=1 ttl=64 time=0.564 ms
+64 bytes from 10.70.4.142: icmp_seq=2 ttl=64 time=0.291 ms
+
+--- 10.70.4.142 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1027ms
+rtt min/avg/max/mdev = 0.291/0.427/0.564/0.136 ms
+
+
+## dari Shinji ke 10.70.4.141
+PING 10.70.4.141 (10.70.4.141) 56(84) bytes of data.
+64 bytes from 10.70.4.141: icmp_seq=1 ttl=64 time=0.249 ms
+64 bytes from 10.70.4.141: icmp_seq=2 ttl=64 time=0.233 ms
+
+--- 10.70.4.141 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1027ms
+rtt min/avg/max/mdev = 0.233/0.241/0.249/0.008 ms
+

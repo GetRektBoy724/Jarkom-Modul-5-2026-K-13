@@ -1,0 +1,4 @@
+# ip route show - Shinji (soal 3)
+default via 10.70.4.141 dev eth0 
+10.70.4.0/27 dev eth1 proto kernel scope link src 10.70.4.1 
+10.70.4.140/30 dev eth0 proto kernel scope link src 10.70.4.142

@@ -1,0 +1,21 @@
+# L12: Fuyutsuki(10.70.4.153) <-> Maya(10.70.4.154)
+
+## dari Fuyutsuki ke 10.70.4.154
+PING 10.70.4.154 (10.70.4.154) 56(84) bytes of data.
+64 bytes from 10.70.4.154: icmp_seq=1 ttl=64 time=1.01 ms
+64 bytes from 10.70.4.154: icmp_seq=2 ttl=64 time=0.243 ms
+
+--- 10.70.4.154 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1001ms
+rtt min/avg/max/mdev = 0.243/0.625/1.007/0.382 ms
+
+
+## dari Maya ke 10.70.4.153
+PING 10.70.4.153 (10.70.4.153) 56(84) bytes of data.
+64 bytes from 10.70.4.153: icmp_seq=1 ttl=64 time=0.335 ms
+64 bytes from 10.70.4.153: icmp_seq=2 ttl=64 time=0.286 ms
+
+--- 10.70.4.153 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1052ms
+rtt min/avg/max/mdev = 0.286/0.310/0.335/0.024 ms
+

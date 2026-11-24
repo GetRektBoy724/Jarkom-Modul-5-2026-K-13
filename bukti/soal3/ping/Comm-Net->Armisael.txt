@@ -1,0 +1,10 @@
+# Comm-Net->Armisael (10.70.4.83) - soal 3
+PING 10.70.4.83 (10.70.4.83) 56(84) bytes of data.
+64 bytes from 10.70.4.83: icmp_seq=1 ttl=61 time=1.51 ms
+64 bytes from 10.70.4.83: icmp_seq=2 ttl=61 time=1.01 ms
+64 bytes from 10.70.4.83: icmp_seq=3 ttl=61 time=0.759 ms
+
+--- 10.70.4.83 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 0.759/1.092/1.510/0.312 ms
+

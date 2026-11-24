@@ -1,0 +1,8 @@
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0             UNKNOWN        10.70.4.110/30 fe80::42:acff:fe59:d300/64 
+eth1             UNKNOWN        10.70.3.1/25 fe80::42:acff:fe59:d301/64 
+eth2             UNKNOWN        10.70.4.137/30 fe80::42:acff:fe59:d302/64 
+eth3             UNKNOWN        10.70.4.141/30 fe80::42:acff:fe59:d303/64 
+eth4             UNKNOWN        10.70.4.145/30 fe80::42:acff:fe59:d304/64 
+---
+1

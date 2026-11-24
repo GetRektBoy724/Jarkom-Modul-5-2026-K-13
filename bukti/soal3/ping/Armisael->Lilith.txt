@@ -1,0 +1,10 @@
+# Armisael->Lilith (10.70.4.74) - soal 3
+PING 10.70.4.74 (10.70.4.74) 56(84) bytes of data.
+64 bytes from 10.70.4.74: icmp_seq=1 ttl=60 time=2.38 ms
+64 bytes from 10.70.4.74: icmp_seq=2 ttl=60 time=1.31 ms
+64 bytes from 10.70.4.74: icmp_seq=3 ttl=60 time=1.15 ms
+
+--- 10.70.4.74 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2002ms
+rtt min/avg/max/mdev = 1.154/1.613/2.379/0.545 ms
+

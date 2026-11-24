@@ -1,0 +1,4 @@
+# ip route show - Kensuke (soal 3)
+default via 10.70.4.161 dev eth0 
+10.70.3.128/26 dev eth1 proto kernel scope link src 10.70.3.129 
+10.70.4.160/30 dev eth0 proto kernel scope link src 10.70.4.162

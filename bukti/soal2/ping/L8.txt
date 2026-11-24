@@ -1,0 +1,21 @@
+# L8: Yui(10.70.4.137) <-> Rei(10.70.4.138)
+
+## dari Yui ke 10.70.4.138
+PING 10.70.4.138 (10.70.4.138) 56(84) bytes of data.
+64 bytes from 10.70.4.138: icmp_seq=1 ttl=64 time=0.484 ms
+64 bytes from 10.70.4.138: icmp_seq=2 ttl=64 time=0.224 ms
+
+--- 10.70.4.138 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1028ms
+rtt min/avg/max/mdev = 0.224/0.354/0.484/0.130 ms
+
+
+## dari Rei ke 10.70.4.137
+PING 10.70.4.137 (10.70.4.137) 56(84) bytes of data.
+64 bytes from 10.70.4.137: icmp_seq=1 ttl=64 time=0.225 ms
+64 bytes from 10.70.4.137: icmp_seq=2 ttl=64 time=0.201 ms
+
+--- 10.70.4.137 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1025ms
+rtt min/avg/max/mdev = 0.201/0.213/0.225/0.012 ms
+

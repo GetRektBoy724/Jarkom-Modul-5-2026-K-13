@@ -1,0 +1,4 @@
+# ip route show - Kaworu (soal 3)
+default via 10.70.4.157 dev eth0 
+10.70.3.224/27 dev eth1 proto kernel scope link src 10.70.3.225 
+10.70.4.156/30 dev eth0 proto kernel scope link src 10.70.4.158

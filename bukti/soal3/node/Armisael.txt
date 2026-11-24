@@ -1,0 +1,12 @@
+# Armisael: IP sementara 10.70.4.83/29, gw 10.70.4.81 (soal 3-5)
+eth0             UNKNOWN        10.70.4.83/29 fe80::42:5ff:fe1e:a200/64 
+
+--- ping gateway ---
+PING 10.70.4.81 (10.70.4.81) 56(84) bytes of data.
+64 bytes from 10.70.4.81: icmp_seq=1 ttl=64 time=0.652 ms
+64 bytes from 10.70.4.81: icmp_seq=2 ttl=64 time=0.250 ms
+
+--- 10.70.4.81 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1037ms
+rtt min/avg/max/mdev = 0.250/0.451/0.652/0.201 ms
+

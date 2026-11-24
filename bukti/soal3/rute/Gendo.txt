@@ -1,0 +1,72 @@
+# ip route show - Gendo (soal 3)
+default via 192.168.122.1 dev eth0 metric 166327 
+10.70.0.0/23 via 10.70.4.110 dev eth2 
+10.70.2.0/24 via 10.70.4.118 dev eth4 
+10.70.3.0/25 via 10.70.4.110 dev eth2 
+10.70.3.128/26 via 10.70.4.122 dev eth5 
+10.70.3.192/27 via 10.70.4.114 dev eth3 
+10.70.3.224/27 via 10.70.4.118 dev eth4 
+10.70.4.0/27 via 10.70.4.110 dev eth2 
+10.70.4.32/28 via 10.70.4.110 dev eth2 
+10.70.4.48/29 via 10.70.4.122 dev eth5 
+10.70.4.56/29 via 10.70.4.114 dev eth3 
+10.70.4.64/29 via 10.70.4.130 dev eth7 
+10.70.4.72/29 via 10.70.4.114 dev eth3 
+10.70.4.80/28 via 10.70.4.126 dev eth6 
+10.70.4.96/30 via 10.70.4.122 dev eth5 
+10.70.4.100/30 via 10.70.4.134 dev eth8 
+10.70.4.104/30 dev eth1 proto kernel scope link src 10.70.4.105 
+10.70.4.108/30 dev eth2 proto kernel scope link src 10.70.4.109 
+10.70.4.112/30 dev eth3 proto kernel scope link src 10.70.4.113 
+10.70.4.116/30 dev eth4 proto kernel scope link src 10.70.4.117 
+10.70.4.120/30 dev eth5 proto kernel scope link src 10.70.4.121 
+10.70.4.124/30 dev eth6 proto kernel scope link src 10.70.4.125 
+10.70.4.128/30 dev eth7 proto kernel scope link src 10.70.4.129 
+10.70.4.132/30 dev eth8 proto kernel scope link src 10.70.4.133 
+10.70.4.136/30 via 10.70.4.110 dev eth2 
+10.70.4.140/30 via 10.70.4.110 dev eth2 
+10.70.4.144/30 via 10.70.4.110 dev eth2 
+10.70.4.148/30 via 10.70.4.114 dev eth3 
+10.70.4.152/30 via 10.70.4.114 dev eth3 
+10.70.4.156/30 via 10.70.4.118 dev eth4 
+10.70.4.160/29 via 10.70.4.122 dev eth5 
+10.70.4.168/30 via 10.70.4.126 dev eth6 
+192.168.122.0/24 dev eth0 proto kernel scope link src 192.168.122.59 
+
+--- output apply ---
+[routes:gendo] ip route:
+default via 192.168.122.1 dev eth0 metric 166327 
+10.70.0.0/23 via 10.70.4.110 dev eth2 
+10.70.2.0/24 via 10.70.4.118 dev eth4 
+10.70.3.0/25 via 10.70.4.110 dev eth2 
+10.70.3.128/26 via 10.70.4.122 dev eth5 
+10.70.3.192/27 via 10.70.4.114 dev eth3 
+10.70.3.224/27 via 10.70.4.118 dev eth4 
+10.70.4.0/27 via 10.70.4.110 dev eth2 
+10.70.4.32/28 via 10.70.4.110 dev eth2 
+10.70.4.48/29 via 10.70.4.122 dev eth5 
+10.70.4.56/29 via 10.70.4.114 dev eth3 
+10.70.4.64/29 via 10.70.4.130 dev eth7 
+10.70.4.72/29 via 10.70.4.114 dev eth3 
+10.70.4.80/28 via 10.70.4.126 dev eth6 
+10.70.4.96/30 via 10.70.4.122 dev eth5 
+10.70.4.100/30 via 10.70.4.134 dev eth8 
+10.70.4.104/30 dev eth1 proto kernel scope link src 10.70.4.105 
+10.70.4.108/30 dev eth2 proto kernel scope link src 10.70.4.109 
+10.70.4.112/30 dev eth3 proto kernel scope link src 10.70.4.113 
+10.70.4.116/30 dev eth4 proto kernel scope link src 10.70.4.117 
+10.70.4.120/30 dev eth5 proto kernel scope link src 10.70.4.121 
+10.70.4.124/30 dev eth6 proto kernel scope link src 10.70.4.125 
+10.70.4.128/30 dev eth7 proto kernel scope link src 10.70.4.129 
+10.70.4.132/30 dev eth8 proto kernel scope link src 10.70.4.133 
+10.70.4.136/30 via 10.70.4.110 dev eth2 
+10.70.4.140/30 via 10.70.4.110 dev eth2 
+10.70.4.144/30 via 10.70.4.110 dev eth2 
+10.70.4.148/30 via 10.70.4.114 dev eth3 
+10.70.4.152/30 via 10.70.4.114 dev eth3 
+10.70.4.156/30 via 10.70.4.118 dev eth4 
+10.70.4.160/29 via 10.70.4.122 dev eth5 
+10.70.4.168/30 via 10.70.4.126 dev eth6 
+192.168.122.0/24 dev eth0 proto kernel scope link src 192.168.122.59 
+[routes:gendo] done.
+

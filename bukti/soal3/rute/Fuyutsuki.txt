@@ -1,0 +1,20 @@
+# ip route show - Fuyutsuki (soal 3)
+default via 10.70.4.113 dev eth0 
+10.70.3.192/27 via 10.70.4.154 dev eth3 
+10.70.4.56/29 dev eth1 proto kernel scope link src 10.70.4.57 
+10.70.4.72/29 via 10.70.4.150 dev eth2 
+10.70.4.112/30 dev eth0 proto kernel scope link src 10.70.4.114 
+10.70.4.148/30 dev eth2 proto kernel scope link src 10.70.4.149 
+10.70.4.152/30 dev eth3 proto kernel scope link src 10.70.4.153 
+
+--- output apply ---
+[routes:fuyutsuki] ip route:
+default via 10.70.4.113 dev eth0 
+10.70.3.192/27 via 10.70.4.154 dev eth3 
+10.70.4.56/29 dev eth1 proto kernel scope link src 10.70.4.57 
+10.70.4.72/29 via 10.70.4.150 dev eth2 
+10.70.4.112/30 dev eth0 proto kernel scope link src 10.70.4.114 
+10.70.4.148/30 dev eth2 proto kernel scope link src 10.70.4.149 
+10.70.4.152/30 dev eth3 proto kernel scope link src 10.70.4.153 
+[routes:fuyutsuki] done.
+

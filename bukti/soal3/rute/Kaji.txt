@@ -1,0 +1,12 @@
+# ip route show - Kaji (soal 3)
+default via 10.70.4.133 dev eth0 
+10.70.4.100/30 dev eth1 proto kernel scope link src 10.70.4.101 
+10.70.4.132/30 dev eth0 proto kernel scope link src 10.70.4.134 
+
+--- output apply ---
+[routes:kaji] ip route:
+default via 10.70.4.133 dev eth0 
+10.70.4.100/30 dev eth1 proto kernel scope link src 10.70.4.101 
+10.70.4.132/30 dev eth0 proto kernel scope link src 10.70.4.134 
+[routes:kaji] done.
+

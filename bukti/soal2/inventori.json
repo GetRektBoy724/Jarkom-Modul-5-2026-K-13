@@ -1,0 +1,306 @@
+{
+ "project": "K-13-MODUL-5",
+ "nodes": [
+  {
+   "name": "Adam",
+   "type": "docker",
+   "status": "stopped"
+  },
+  {
+   "name": "Archive-Vault",
+   "type": "docker",
+   "status": "stopped"
+  },
+  {
+   "name": "Armisael",
+   "type": "docker",
+   "status": "stopped"
+  },
+  {
+   "name": "Asuka",
+   "type": "docker",
+   "status": "stopped"
+  },
+  {
+   "name": "Comm-Net",
+   "type": "docker",
+   "status": "stopped"
+  },
+  {
+   "name": "Dock-Crew",
+   "type": "docker",
+   "status": "stopped"
+  },
+  {
+   "name": "Dummy-Plug",
+   "type": "docker",
+   "status": "stopped"
+  },
+  {
+   "name": "Entry-Plug",
+   "type": "docker",
+   "status": "stopped"
+  },
+  {
+   "name": "Fuyutsuki",
+   "type": "docker",
+   "status": "stopped"
+  },
+  {
+   "name": "Garden-Staff",
+   "type": "docker",
+   "status": "stopped"
+  },
+  {
+   "name": "Gendo",
+   "type": "docker",
+   "status": "stopped"
+  },
+  {
+   "name": "Hangar-Crew",
+   "type": "docker",
+   "status": "stopped"
+  },
+  {
+   "name": "Hikari",
+   "type": "docker",
+   "status": "stopped"
+  },
+  {
+   "name": "Kaji",
+   "type": "docker",
+   "status": "stopped"
+  },
+  {
+   "name": "Kaworu",
+   "type": "docker",
+   "status": "stopped"
+  },
+  {
+   "name": "Kensuke",
+   "type": "docker",
+   "status": "stopped"
+  },
+  {
+   "name": "Lilith",
+   "type": "docker",
+   "status": "stopped"
+  },
+  {
+   "name": "Magi-Balthasar",
+   "type": "docker",
+   "status": "stopped"
+  },
+  {
+   "name": "Magi-Casper",
+   "type": "docker",
+   "status": "stopped"
+  },
+  {
+   "name": "Magi-Melchior",
+   "type": "docker",
+   "status": "stopped"
+  },
+  {
+   "name": "Makoto",
+   "type": "docker",
+   "status": "stopped"
+  },
+  {
+   "name": "Mari",
+   "type": "docker",
+   "status": "stopped"
+  },
+  {
+   "name": "Maya",
+   "type": "docker",
+   "status": "stopped"
+  },
+  {
+   "name": "Medic-Bay",
+   "type": "docker",
+   "status": "stopped"
+  },
+  {
+   "name": "Misato",
+   "type": "docker",
+   "status": "stopped"
+  },
+  {
+   "name": "NAT1",
+   "type": "nat",
+   "status": "started"
+  },
+  {
+   "name": "Pen-Pen",
+   "type": "docker",
+   "status": "stopped"
+  },
+  {
+   "name": "Quarters",
+   "type": "docker",
+   "status": "stopped"
+  },
+  {
+   "name": "Radar-Array",
+   "type": "docker",
+   "status": "stopped"
+  },
+  {
+   "name": "Rei",
+   "type": "docker",
+   "status": "stopped"
+  },
+  {
+   "name": "Relay-Node",
+   "type": "docker",
+   "status": "stopped"
+  },
+  {
+   "name": "Ritsuko",
+   "type": "docker",
+   "status": "stopped"
+  },
+  {
+   "name": "Sachiel",
+   "type": "docker",
+   "status": "stopped"
+  },
+  {
+   "name": "Shigeru",
+   "type": "docker",
+   "status": "stopped"
+  },
+  {
+   "name": "Shinji",
+   "type": "docker",
+   "status": "stopped"
+  },
+  {
+   "name": "Spy",
+   "type": "docker",
+   "status": "stopped"
+  },
+  {
+   "name": "Switch-Archive",
+   "type": "ethernet_switch",
+   "status": "started"
+  },
+  {
+   "name": "Switch-Bunker",
+   "type": "ethernet_switch",
+   "status": "started"
+  },
+  {
+   "name": "Switch-Cage",
+   "type": "ethernet_switch",
+   "status": "started"
+  },
+  {
+   "name": "Switch-Cmd",
+   "type": "ethernet_switch",
+   "status": "started"
+  },
+  {
+   "name": "Switch-Comm",
+   "type": "ethernet_switch",
+   "status": "started"
+  },
+  {
+   "name": "Switch-Dock",
+   "type": "ethernet_switch",
+   "status": "started"
+  },
+  {
+   "name": "Switch-Dogma",
+   "type": "ethernet_switch",
+   "status": "started"
+  },
+  {
+   "name": "Switch-Garden",
+   "type": "ethernet_switch",
+   "status": "started"
+  },
+  {
+   "name": "Switch-Hangar",
+   "type": "ethernet_switch",
+   "status": "started"
+  },
+  {
+   "name": "Switch-Intel",
+   "type": "ethernet_switch",
+   "status": "started"
+  },
+  {
+   "name": "Switch-Lab",
+   "type": "ethernet_switch",
+   "status": "started"
+  },
+  {
+   "name": "Switch-Medic",
+   "type": "ethernet_switch",
+   "status": "started"
+  },
+  {
+   "name": "Switch-Monolith",
+   "type": "ethernet_switch",
+   "status": "started"
+  },
+  {
+   "name": "Switch-Quarters",
+   "type": "ethernet_switch",
+   "status": "started"
+  },
+  {
+   "name": "Switch-Radar",
+   "type": "ethernet_switch",
+   "status": "started"
+  },
+  {
+   "name": "Switch-Relay",
+   "type": "ethernet_switch",
+   "status": "started"
+  },
+  {
+   "name": "Switch-Terminal",
+   "type": "ethernet_switch",
+   "status": "started"
+  },
+  {
+   "name": "Toji",
+   "type": "docker",
+   "status": "stopped"
+  },
+  {
+   "name": "Tokyo3-Core",
+   "type": "docker",
+   "status": "stopped"
+  },
+  {
+   "name": "Unit-00",
+   "type": "docker",
+   "status": "stopped"
+  },
+  {
+   "name": "Unit-01",
+   "type": "docker",
+   "status": "stopped"
+  },
+  {
+   "name": "Unit-02",
+   "type": "docker",
+   "status": "stopped"
+  },
+  {
+   "name": "Yui",
+   "type": "docker",
+   "status": "stopped"
+  },
+  {
+   "name": "Zeruel",
+   "type": "docker",
+   "status": "stopped"
+  }
+ ],
+ "links": 59
+}

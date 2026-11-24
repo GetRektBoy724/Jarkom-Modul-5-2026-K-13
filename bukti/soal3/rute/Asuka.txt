@@ -1,0 +1,20 @@
+# ip route show - Asuka (soal 3)
+default via 10.70.4.121 dev eth0 
+10.70.3.128/26 via 10.70.4.162 dev eth2 
+10.70.4.48/29 via 10.70.4.166 dev eth3 
+10.70.4.96/30 dev eth1 proto kernel scope link src 10.70.4.97 
+10.70.4.120/30 dev eth0 proto kernel scope link src 10.70.4.122 
+10.70.4.160/30 dev eth2 proto kernel scope link src 10.70.4.161 
+10.70.4.164/30 dev eth3 proto kernel scope link src 10.70.4.165 
+
+--- output apply ---
+[routes:asuka] ip route:
+default via 10.70.4.121 dev eth0 
+10.70.3.128/26 via 10.70.4.162 dev eth2 
+10.70.4.48/29 via 10.70.4.166 dev eth3 
+10.70.4.96/30 dev eth1 proto kernel scope link src 10.70.4.97 
+10.70.4.120/30 dev eth0 proto kernel scope link src 10.70.4.122 
+10.70.4.160/30 dev eth2 proto kernel scope link src 10.70.4.161 
+10.70.4.164/30 dev eth3 proto kernel scope link src 10.70.4.165 
+[routes:asuka] done.
+

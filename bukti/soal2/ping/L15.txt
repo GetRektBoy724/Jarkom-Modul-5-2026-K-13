@@ -1,0 +1,21 @@
+# L15: Asuka(10.70.4.165) <-> Ritsuko(10.70.4.166)
+
+## dari Asuka ke 10.70.4.166
+PING 10.70.4.166 (10.70.4.166) 56(84) bytes of data.
+64 bytes from 10.70.4.166: icmp_seq=1 ttl=64 time=0.422 ms
+64 bytes from 10.70.4.166: icmp_seq=2 ttl=64 time=0.332 ms
+
+--- 10.70.4.166 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1022ms
+rtt min/avg/max/mdev = 0.332/0.377/0.422/0.045 ms
+
+
+## dari Ritsuko ke 10.70.4.165
+PING 10.70.4.165 (10.70.4.165) 56(84) bytes of data.
+64 bytes from 10.70.4.165: icmp_seq=1 ttl=64 time=0.197 ms
+64 bytes from 10.70.4.165: icmp_seq=2 ttl=64 time=0.271 ms
+
+--- 10.70.4.165 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1021ms
+rtt min/avg/max/mdev = 0.197/0.234/0.271/0.037 ms
+

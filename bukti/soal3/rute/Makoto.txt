@@ -1,0 +1,4 @@
+# ip route show - Makoto (soal 3)
+default via 10.70.4.169 dev eth0 
+10.70.4.88/29 dev eth1 proto kernel scope link src 10.70.4.89 
+10.70.4.168/30 dev eth0 proto kernel scope link src 10.70.4.170

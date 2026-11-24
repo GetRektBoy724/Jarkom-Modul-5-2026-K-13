@@ -1,0 +1,21 @@
+# L4: Gendo(10.70.4.121) <-> Asuka(10.70.4.122)
+
+## dari Gendo ke 10.70.4.122
+PING 10.70.4.122 (10.70.4.122) 56(84) bytes of data.
+64 bytes from 10.70.4.122: icmp_seq=1 ttl=64 time=1.41 ms
+64 bytes from 10.70.4.122: icmp_seq=2 ttl=64 time=0.252 ms
+
+--- 10.70.4.122 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1002ms
+rtt min/avg/max/mdev = 0.252/0.829/1.407/0.577 ms
+
+
+## dari Asuka ke 10.70.4.121
+PING 10.70.4.121 (10.70.4.121) 56(84) bytes of data.
+64 bytes from 10.70.4.121: icmp_seq=1 ttl=64 time=0.258 ms
+64 bytes from 10.70.4.121: icmp_seq=2 ttl=64 time=0.241 ms
+
+--- 10.70.4.121 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1047ms
+rtt min/avg/max/mdev = 0.241/0.249/0.258/0.008 ms
+

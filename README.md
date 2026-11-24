@@ -74,11 +74,35 @@ Tabel lengkap beserta IP per node ada di [spreadsheet Modul 5 - Operation Geofro
 
 ### Soal 2 — Topologi dan IP
 
-*(akan diisi setelah build GNS3)*
+Topologi dibangun di GNS3 sesuai `topo_5.png`: **17 router** docker (`ardhptr21/debinet:latest`), **17 Ethernet switch**, **25 container host**, dan **NAT1** yang hanya terhubung ke Gendo. Posisi seluruh 60 node dipetakan blob-per-blob dari gambar soal sehingga tata letak kanvas identik dengan foto; total **59 link** (16 antar-router, 17 router-switch, 25 host-switch, 1 Gendo–NAT).
+
+Setiap router dikonfigurasi melalui `/root/init.sh` masing-masing (lihat [`inits/`](inits)) yang berisi: hostname, seluruh alamat interface sesuai tabel Soal 1, penerapan live yang idempoten (`ip link set up` + `ip addr replace`), dan **ip_forward = 1 di semua router**. Image debinet menjalankan ulang `/root/init.sh` pada setiap boot, sehingga konfigurasi persisten.
+
+Gendo mendapat alamat eth0 dari **DHCP NAT1**. Ada dua rintangan yang diatasi di script init (blok dhcp):
+
+1. debinet tidak membawa klien DHCP apa pun (`udhcpc`/`dhclient` tidak ada) → `isc-dhcp-client` di-bootstrap lewat `apt-get` terlebih dahulu.
+2. Saat pengerjaan, dnsmasq pada jaringan `virbr0` di host GNS3 sempat mati untuk seluruh kelas (153 DHCPDISCOVER dari 6 MAC berbeda, 0 OFFER) → script memakai fallback statis `192.168.122.50/24` (di luar pool DHCP `.100`–`.254`, tidak mungkin bentrok) dan **otomatis berpindah ke lease DHCP asli begitu host diperbaiki** — setelah dnsmasq hidup kembali, Gendo kembali menerima lease murni dari NAT1.
+
+Verifikasi (`bukti/soal2/`): `ip -br addr` + status `ip_forward` tersimpan untuk 17 router (`ipbr/`), dan ping **dua ujung tiap link router-ke-router** berhasil **16/16 link, 32/32 ping dua arah** (`ping/`, ringkasan di `ringkasan-verifikasi.md`).
 
 ### Soal 3 — Routing Statis
 
-*(akan diisi setelah routing terpasang dan terverifikasi)*
+Routing statis minimal sesuai ketentuan: router selain Gendo cukup **satu default route ke atas + rute untuk subnet di bawahnya**; Gendo memakai default ke NAT1 (dari DHCP). Total **48 entri**: 23 static di Gendo, 8 rute subnet di router cabang (Yui 3, Fuyutsuki 2, Asuka 2, Shigeru 1), dan 17 default route.
+
+Ringkasan CIDR yang wajib (subnet satu cabang yang tepat menjadi satu CIDR):
+
+| Cabang | Subnet yang digabung | Hasil ringkasan |
+|---|---|---|
+| Shigeru | LAN13 Monolith `10.70.4.80/29` + LAN14 Radar `10.70.4.88/29` | `10.70.4.80/28` → Shigeru |
+| Asuka | L14 `10.70.4.160/30` + L15 `10.70.4.164/30` | `10.70.4.160/29` → Asuka |
+
+Subnet lain tidak dapat digabung tepat menjadi satu CIDR per cabang (alokasi VLSM menurut tie-break soal membuat subnet antar-cabang berinterspersi), sehingga tetap rute spesifik.
+
+Pelukan teknis yang diatasi: `ip route replace` **menolak next-hop yang belum terjangkau** saat route dibuat, sehingga next-hop Gendo untuk subnet di bawah router tingkat-2 (Garden, Dock, Medic, Dogma, link L8–L16) harus menunjuk **IP router tingkat-1** (Yui/Fuyutsuki/Hikari) yang terhubung langsung, bukan IP link yang lebih dalam; `via <IP sendiri>` juga menghasilkan forwarding rusak (kernel menerimanya lewat tabel local). Tabel lengkap dan per-router ada di [`bukti/soal3/rute/`](bukti/soal3/rute).
+
+Untuk soal 3–5 dipakai **IP sementara** pada node uji (IP permanen di soal 6): Armisael `10.70.4.83/29`, Lilith `10.70.4.74/29`, Sachiel `10.70.3.130/26`, Comm-Net `10.70.2.2/24` — masing-masing terverifikasi ping ke gateway-nya.
+
+Bukti (`bukti/soal3/`): Armisael berhasil ping ke **Lilith, Sachiel, dan Comm-Net** (3/3 wajib) plus arah balik (3/3) — total 6/6 ping lintas cabang (`ping/`), dan `ip route show` 17 router terverifikasi cocok dengan tabel rute (`rute/`).
 
 ### Soal 4 — NAT
 
@@ -161,6 +185,8 @@ Tabel lengkap beserta IP per node ada di [spreadsheet Modul 5 - Operation Geofro
 | Berkas | Keterangan |
 |---|---|
 | `assets/pohon-vlsm-modul5.png` | Pohon pembagian IP VLSM (jalur Dummy-Plug → Armisael dilingkari) |
+| `inits/` | Init script tiap router (`/root/init.sh`): IP, forwarding, rute statis |
+| `bukti/soal2/` | Inventori, `ip -br` + ip_forward 17 router, ping 2 ujung 16 link |
+| `bukti/soal3/` | `ip route show` 17 router, IP sementara node uji, bukti ping Armisael |
 | `gns3/K-13-MODUL-5.gns3project` | Export project GNS3 *(menyusul)* |
-| `gns3/init/`, `gns3/config/` | Script init & config tiap node (/root) *(menyusul)* |
 | Template spreadsheet | [Modul 5 - Operation Geofront - K-13](https://docs.google.com/spreadsheets/d/1MhwS-NdOhFuMhcFcdckIFui4IpnK9L1RyFxM_VXH_7U) |

@@ -1,0 +1,21 @@
+# L16: Shigeru(10.70.4.169) <-> Makoto(10.70.4.170)
+
+## dari Shigeru ke 10.70.4.170
+PING 10.70.4.170 (10.70.4.170) 56(84) bytes of data.
+64 bytes from 10.70.4.170: icmp_seq=1 ttl=64 time=0.513 ms
+64 bytes from 10.70.4.170: icmp_seq=2 ttl=64 time=0.233 ms
+
+--- 10.70.4.170 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1025ms
+rtt min/avg/max/mdev = 0.233/0.373/0.513/0.140 ms
+
+
+## dari Makoto ke 10.70.4.169
+PING 10.70.4.169 (10.70.4.169) 56(84) bytes of data.
+64 bytes from 10.70.4.169: icmp_seq=1 ttl=64 time=0.775 ms
+64 bytes from 10.70.4.169: icmp_seq=2 ttl=64 time=0.257 ms
+
+--- 10.70.4.169 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1021ms
+rtt min/avg/max/mdev = 0.257/0.516/0.775/0.259 ms
+

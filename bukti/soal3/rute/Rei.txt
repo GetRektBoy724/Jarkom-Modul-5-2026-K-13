@@ -1,0 +1,14 @@
+# ip route show - Rei (soal 3)
+default via 10.70.4.137 dev eth0 
+10.70.0.0/23 dev eth1 proto kernel scope link src 10.70.0.1 
+10.70.0.0/22 dev eth1 proto kernel scope link src 10.70.0.1 
+10.70.4.136/30 dev eth0 proto kernel scope link src 10.70.4.138 
+
+--- output apply ---
+[routes:rei] ip route:
+default via 10.70.4.137 dev eth0 
+10.70.0.0/23 dev eth1 proto kernel scope link src 10.70.0.1 
+10.70.0.0/22 dev eth1 proto kernel scope link src 10.70.0.1 
+10.70.4.136/30 dev eth0 proto kernel scope link src 10.70.4.138 
+[routes:rei] done.
+

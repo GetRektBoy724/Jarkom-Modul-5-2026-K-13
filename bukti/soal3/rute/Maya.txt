@@ -1,0 +1,4 @@
+# ip route show - Maya (soal 3)
+default via 10.70.4.153 dev eth0 
+10.70.3.192/27 dev eth1 proto kernel scope link src 10.70.3.193 
+10.70.4.152/30 dev eth0 proto kernel scope link src 10.70.4.154

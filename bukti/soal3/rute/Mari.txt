@@ -1,0 +1,4 @@
+# ip route show - Mari (soal 3)
+default via 10.70.4.145 dev eth0 
+10.70.4.32/28 dev eth1 proto kernel scope link src 10.70.4.33 
+10.70.4.144/30 dev eth0 proto kernel scope link src 10.70.4.146

@@ -1,0 +1,4 @@
+# ip route show - Toji (soal 3)
+default via 10.70.4.149 dev eth0 
+10.70.4.72/29 dev eth1 proto kernel scope link src 10.70.4.73 
+10.70.4.148/30 dev eth0 proto kernel scope link src 10.70.4.150
