@@ -212,11 +212,21 @@ Rule terverifikasi tepat satu dan ter-scope (`bukti/soal4/nat-rule.txt`):
 -A POSTROUTING -s 10.70.0.0/16 -o eth0 -j MASQUERADE
 ```
 
-`ping 8.8.8.8` dan `ping deb.debian.org` dari **Armisael dan Lilith** berhasil 4/4 (bukti ping + isi `resolv.conf` di [`bukti/soal4/ping/`](bukti/soal4/ping)):
+![nat rule](assets/soal4-nat-rule.png)
+
+`ping 8.8.8.8` dan `ping deb.debian.org` dari **Armisael dan Lilith** berhasil 4/4 — bukti ping + isi `resolv.conf` tiap host tersimpan di [`bukti/soal4/ping/`](bukti/soal4/ping):
 
 ![armisael ping 8](assets/soal4-armisael-ping-8.png)
 
+![armisael ping deb](assets/soal4-armisael-ping-deb.png)
+
+![lilith ping 8](assets/soal4-lilith-ping-8.png)
+
 ![lilith ping deb](assets/soal4-lilith-ping-deb.png)
+
+Counter rule NAT dibaca dari sisi nft (`bukti/soal4/counter-before-after.txt`): setelah lima koneksi terpisah (ping satu paket ke 5 target DNS publik berbeda) counter MASQUERADE naik **+5** dan stabil pada baca ulang:
+
+![nat counter](assets/soal4-nat-counter.png)
 
 Counter rule NAT (`bukti/soal4/counter-before-after.txt`): setelah lima koneksi terpisah (ping satu paket ke 5 target DNS publik berbeda) counter MASQUERADE naik **+5** dan stabil pada baca ulang.
 
