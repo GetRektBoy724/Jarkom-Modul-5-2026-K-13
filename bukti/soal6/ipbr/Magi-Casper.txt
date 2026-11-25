@@ -1,0 +1,11 @@
+# Magi-Casper (soal 6)
+eth0             UNKNOWN        10.70.4.58/29 fe80::42:7fff:fe53:a400/64 
+default via 10.70.4.57 dev eth0 
+
+
+# /etc/network/interfaces (persist):
+iface eth0 inet static
+    address 10.70.4.58
+    netmask 255.255.255.248
+    gateway 10.70.4.57
+

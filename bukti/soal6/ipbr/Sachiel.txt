@@ -1,0 +1,11 @@
+# Sachiel (soal 6)
+eth0             UNKNOWN        10.70.3.130/26 fe80::42:26ff:fef5:d300/64 
+default via 10.70.3.129 dev eth0 
+
+
+# /etc/network/interfaces (persist):
+iface eth0 inet static
+    address 10.70.3.130
+    netmask 255.255.255.192
+    gateway 10.70.3.129
+

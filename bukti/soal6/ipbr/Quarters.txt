@@ -1,0 +1,11 @@
+# Quarters (soal 6)
+eth0             UNKNOWN        10.70.0.2/23 fe80::42:5bff:fe64:7f00/64 
+default via 10.70.0.1 dev eth0 
+
+
+# /etc/network/interfaces (persist):
+iface eth0 inet static
+    address 10.70.0.2
+    netmask 255.255.252.0
+    gateway 10.70.0.1
+

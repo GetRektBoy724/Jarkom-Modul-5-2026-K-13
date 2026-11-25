@@ -1,7 +1,7 @@
 #!/bin/sh
-# init_comm-net.sh - modul 5 K-13: init host uji (debinet)
-# scope soal 3-5: hostname + IP sementara + DNS; IP permanen
-# (persistence soal 6) menyusul lewat regenerate di gen yang sama
+# init_comm-net.sh - modul 5 K-13: init host (debinet)
+# soal 3-5: IP host uji (nilai sama dengan final); soal 6: IP statis
+# + gateway permanen seluruh host non-router + persist via interfaces
 
 set -u
 
@@ -18,7 +18,20 @@ ip route replace default via 10.70.2.1
 ip -4 addr show dev eth0 | grep -q "10.70.2.2/24" || echo "INIT_FAIL:eth0"
 ip route show | grep -q "^default via 10.70.2.1" || echo "INIT_FAIL:route-default"
 
-# 3. DNS (soal 4: node yang memasang paket harus bisa resolve domain)
+# 3. persist: /etc/network/interfaces (idempoten dengan blok 2,
+# dibaca ulang setiap boot sebelum init.sh)
+cat > /etc/network/interfaces <<'EOF'
+auto lo
+iface lo inet loopback
+
+auto eth0
+iface eth0 inet static
+    address 10.70.2.2
+    netmask 255.255.255.0
+    gateway 10.70.2.1
+EOF
+
+# 4. DNS (soal 4: node yang memasang paket harus bisa resolve domain)
 printf 'nameserver 8.8.8.8\n' > /etc/resolv.conf
 grep -q "^nameserver 8.8.8.8" /etc/resolv.conf || echo "INIT_FAIL:resolv"
 

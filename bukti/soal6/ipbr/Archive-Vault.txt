@@ -1,0 +1,11 @@
+# Archive-Vault (soal 6)
+eth0             UNKNOWN        10.70.4.98/30 fe80::42:e5ff:fea1:fd00/64 
+default via 10.70.4.97 dev eth0 
+
+
+# /etc/network/interfaces (persist):
+iface eth0 inet static
+    address 10.70.4.98
+    netmask 255.255.255.252
+    gateway 10.70.4.97
+

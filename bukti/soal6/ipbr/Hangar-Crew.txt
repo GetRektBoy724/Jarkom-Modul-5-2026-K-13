@@ -1,0 +1,11 @@
+# Hangar-Crew (soal 6)
+eth0             UNKNOWN        10.70.3.2/25 fe80::42:eeff:fe92:ea00/64 
+default via 10.70.3.1 dev eth0 
+
+
+# /etc/network/interfaces (persist):
+iface eth0 inet static
+    address 10.70.3.2
+    netmask 255.255.255.128
+    gateway 10.70.3.1
+

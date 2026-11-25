@@ -1,0 +1,9 @@
+# Radar-Array ping gateway 10.70.4.89
+PING 10.70.4.89 (10.70.4.89) 56(84) bytes of data.
+64 bytes from 10.70.4.89: icmp_seq=1 ttl=64 time=1.54 ms
+64 bytes from 10.70.4.89: icmp_seq=2 ttl=64 time=1.14 ms
+
+--- 10.70.4.89 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1002ms
+rtt min/avg/max/mdev = 1.142/1.343/1.544/0.201 ms
+

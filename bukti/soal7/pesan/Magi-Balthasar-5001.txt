@@ -1,0 +1,4 @@
+# pesan terkirim dari Lilith: pesan-dari-lilith-144327-Magi-Balthasar-port5001
+# isi /root/recv-5001.txt:
+pesan-dari-lilith-144327-Magi-Balthasar-port5001
+

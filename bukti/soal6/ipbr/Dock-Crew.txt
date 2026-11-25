@@ -1,0 +1,11 @@
+# Dock-Crew (soal 6)
+eth0             UNKNOWN        10.70.4.34/28 fe80::42:3aff:fe1b:8600/64 
+default via 10.70.4.33 dev eth0 
+
+
+# /etc/network/interfaces (persist):
+iface eth0 inet static
+    address 10.70.4.34
+    netmask 255.255.255.240
+    gateway 10.70.4.33
+

@@ -1,0 +1,11 @@
+# Dummy-Plug (soal 6)
+eth0             UNKNOWN        10.70.4.51/29 fe80::42:f1ff:fe63:e300/64 
+default via 10.70.4.49 dev eth0 
+
+
+# /etc/network/interfaces (persist):
+iface eth0 inet static
+    address 10.70.4.51
+    netmask 255.255.255.248
+    gateway 10.70.4.49
+

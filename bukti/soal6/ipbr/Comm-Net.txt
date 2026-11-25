@@ -1,0 +1,11 @@
+# Comm-Net (soal 6)
+eth0             UNKNOWN        10.70.2.2/24 fe80::42:43ff:fe4e:f900/64 
+default via 10.70.2.1 dev eth0 
+
+
+# /etc/network/interfaces (persist):
+iface eth0 inet static
+    address 10.70.2.2
+    netmask 255.255.255.0
+    gateway 10.70.2.1
+

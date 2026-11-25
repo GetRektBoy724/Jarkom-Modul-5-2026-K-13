@@ -1,0 +1,9 @@
+# Garden-Staff ping gateway 10.70.4.1
+PING 10.70.4.1 (10.70.4.1) 56(84) bytes of data.
+64 bytes from 10.70.4.1: icmp_seq=1 ttl=64 time=1.02 ms
+64 bytes from 10.70.4.1: icmp_seq=2 ttl=64 time=0.427 ms
+
+--- 10.70.4.1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1001ms
+rtt min/avg/max/mdev = 0.427/0.724/1.021/0.297 ms
+

@@ -1,0 +1,9 @@
+# Unit-00 ping gateway 10.70.4.65
+PING 10.70.4.65 (10.70.4.65) 56(84) bytes of data.
+64 bytes from 10.70.4.65: icmp_seq=1 ttl=64 time=0.672 ms
+64 bytes from 10.70.4.65: icmp_seq=2 ttl=64 time=0.419 ms
+
+--- 10.70.4.65 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1001ms
+rtt min/avg/max/mdev = 0.419/0.545/0.672/0.126 ms
+

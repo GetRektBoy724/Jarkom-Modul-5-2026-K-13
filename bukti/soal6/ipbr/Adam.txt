@@ -1,0 +1,11 @@
+# Adam (soal 6)
+eth0             UNKNOWN        10.70.4.75/29 fe80::42:c1ff:fead:4800/64 
+default via 10.70.4.73 dev eth0 
+
+
+# /etc/network/interfaces (persist):
+iface eth0 inet static
+    address 10.70.4.75
+    netmask 255.255.255.248
+    gateway 10.70.4.73
+

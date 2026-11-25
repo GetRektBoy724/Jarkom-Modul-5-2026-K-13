@@ -100,7 +100,7 @@ Kaji  eth1 -> Switch-Intel (Spy)
 
 ![topologi](assets/soal2-topologi.png)
 
-Setiap router dikonfigurasi melalui `/root/init.sh` masing-masing (lihat [`inits/`](inits), diterapkan lewat `../inits/push_init_scripts.py`): hostname, seluruh alamat interface sesuai tabel Soal 1, penerapan live yang idempoten (`ip link set up` + `ip addr replace`), dan **ip_forward = 1 di semua router**. Image debinet menjalankan ulang `/root/init.sh` pada setiap boot sehingga konfigurasi persisten. Contoh blok interface pada Yui (eth0 ke Gendo, eth1 LAN Hangar, eth2-eth4 ke Rei/Shinji/Mari):
+Setiap router dikonfigurasi melalui `/root/init.sh` masing-masing (lihat [`inits/`](inits)): hostname, seluruh alamat interface sesuai tabel Soal 1, penerapan live yang idempoten (`ip link set up` + `ip addr replace`), dan **ip_forward = 1 di semua router**. Image debinet menjalankan ulang `/root/init.sh` pada setiap boot sehingga konfigurasi persisten. Contoh blok interface pada Yui (eth0 ke Gendo, eth1 LAN Hangar, eth2-eth4 ke Rei/Shinji/Mari):
 
 ```sh
 ip link set eth0 up
@@ -112,7 +112,7 @@ ip addr replace 10.70.4.145/30  dev eth4
 sysctl -w net.ipv4.ip_forward=1
 ```
 
-Gendo mendapat alamat eth0 dari **DHCP NAT1**. Ada dua rintangan yang diatasi di blok dhcp init (lihat komentar pada [`inits/gen_init_scripts.py`](../inits/gen_init_scripts.py)):
+Gendo mendapat alamat eth0 dari **DHCP NAT1**. Ada dua rintangan yang diatasi di blok dhcp init:
 
 1. debinet tidak membawa klien DHCP apa pun (`udhcpc`/`dhclient` tidak ada) → `isc-dhcp-client` di-bootstrap lewat `apt-get` terlebih dahulu.
 2. Saat pengerjaan, dnsmasq pada jaringan `virbr0` di host GNS3 sempat mati untuk seluruh kelas (153 DHCPDISCOVER dari 6 MAC berbeda, 0 OFFER) → script memakai fallback statis `192.168.122.50/24` (di luar pool DHCP `.100`–`.254`, tidak mungkin bentrok) dan **otomatis berpindah ke lease DHCP asli begitu host diperbaiki** — setelah dnsmasq hidup kembali, Gendo kembali menerima lease murni dari NAT1.
@@ -190,7 +190,7 @@ Armisael berhasil ping ke **Lilith, Sachiel, dan Comm-Net** (3/3 wajib) plus ara
 
 ### Konfigurasi
 
-Pintu keluar tunggal adalah Gendo: rule NAT pada `/root/init.sh` Gendo (diterapkan lewat gen + pusher):
+Pintu keluar tunggal adalah Gendo: rule NAT pada `/root/init.sh` Gendo:
 
 ```sh
 iptables -t nat -C POSTROUTING -o eth0 -s 10.70.0.0/16 -j MASQUERADE 2>/dev/null \
@@ -292,11 +292,44 @@ Kunci pintu depan terverifikasi programatik: satu-satunya `ACCEPT` pada `INPUT -
 
 ### Konfigurasi
 
-*(akan diisi)*
+Seluruh node memiliki `/root/init.sh` masing-masing (**17 router + 25 host**, 42 file di [`inits/`](inits)). Setiap host non-router menerima IP statis dan gateway final sesuai tabel Soal 1 (glosarium: gateway = usable pertama, node diurut kiri→kanan pada gambar). Contoh pada Unit-01 (Switch-Cage, `10.70.4.66/29`, gateway `10.70.4.65`):
+
+```sh
+ip link set eth0 up
+ip addr replace 10.70.4.66/29 dev eth0
+ip route replace default via 10.70.4.65
+
+cat > /etc/network/interfaces <<'EOF'
+auto lo
+iface lo inet loopback
+
+auto eth0
+iface eth0 inet static
+    address 10.70.4.66
+    netmask 255.255.255.248
+    gateway 10.70.4.65
+EOF
+```
+
+Persistensi dua lapis: (1) `/etc/network/interfaces` statis dibaca ulang pada setiap boot, dan (2) `/root/init.sh` host (aplikasi live idempoten `ip addr replace`/`ip route replace`) juga dijalankan ulang oleh debinet pada setiap boot — konfigurasi kembali ke keadaan benar bagaimanapun node dinyalakan ulang.
 
 ### Verifikasi
 
-*(akan diisi)*
+Seluruh **25/25 host** terverifikasi: `ip -br addr` menunjukkan IP/prefix final, default route via gateway yang benar, blok statis hadir di `/etc/network/interfaces`, dan ping ke gateway masing-masing berhasil ([`bukti/soal6/`](bukti/soal6): `ipbr/` + `ping-gw/` per host, ringkasan di `ringkasan-verifikasi.md`).
+
+Syarat eksplisit soal — Unit-01 mengetahui alamat dan gatewaynya:
+
+![unit-01 ip -br](assets/soal6-unit-01-ipbr.png)
+
+![unit-01 ping gateway](assets/soal6-unit-01-ping-gw.png)
+
+Persistensi terdokumentasi di config host (bagian statis `/etc/network/interfaces`):
+
+![unit-01 interfaces](assets/soal6-unit-01-interfaces.png)
+
+Contoh host lain (Lilith, Switch-Dogma):
+
+![host lain](assets/soal6-host-lain.png)
 
 ## Soal 7
 
@@ -304,11 +337,44 @@ Kunci pintu depan terverifikasi programatik: satu-satunya `ACCEPT` pada `INPUT -
 
 ### Konfigurasi
 
-*(akan diisi)*
+Ritsuko ingin ketiganya melayani dulu — urusan keamanan menyusul, jadi belum ada rule firewall di MAGI. Konfigurasi masuk sebagai blok `# 5. listener nc (soal 7)` pada `/root/init.sh` ketiga MAGI:
+
+```sh
+# pasang paket (guard via dpkg: nc bawaan debinet ada, tapi soal minta
+# netcat-traditional + iptables yang terpasang eksplisit)
+if ! dpkg -s netcat-traditional >/dev/null 2>&1 || ! dpkg -s iptables >/dev/null 2>&1; then
+    apt-get update -qq >/dev/null 2>&1 || true
+    DEBIAN_FRONTEND=noninteractive apt-get install -y -qq netcat-traditional iptables >/dev/null 2>&1 || true
+fi
+
+# listener idempoten: hanya spawn bila port belum listening;
+# loop melayani koneksi berikutnya, pesan tercatat ke /root/recv-<port>.txt
+if ! ss -ltn | grep -q ':5000 '; then
+    nohup sh -c 'while true; do nc -l -p 5000 >> /root/recv-5000.txt 2>&1; done' >/dev/null 2>&1 &
+    sleep 1
+fi
+ss -ltn | grep -q ':5000 ' || echo INIT_FAIL:listen-5000
+```
+
+Balthasar menjalankan blok yang sama untuk **dua** port (5000 + 5001). Lilith sebagai pengirim resmi juga memasang `netcat-traditional` lewat init-nya.
 
 ### Verifikasi
 
-*(akan diisi)*
+Paket dan listener terverifikasi di ketiga MAGI: `dpkg -l` menunjukkan `netcat-traditional` + `iptables` terpasang, `ss -ltn` menunjukkan 5000 di ketiganya serta 5001 tambahan di Balthasar ([`bukti/soal7/listener/`](bukti/soal7/listener)):
+
+![paket magi](assets/soal7-paket-magi.png)
+
+![listener magi](assets/soal7-listener-magi.png)
+
+Dari Lilith, pesan terkirim ke Casper:5000, Balthasar:5000 dan **:5001**, serta Melchior:5000 — **4/4 pesan diterima** dan tercatat di `/root/recv-<port>.txt` tiap MAGI ([`bukti/soal7/pesan/`](bukti/soal7/pesan), ringkasan di [`ringkasan-verifikasi.md`](bukti/soal7/ringkasan-verifikasi.md)):
+
+![kirim dari lilith](assets/soal7-kirim-dari-lilith.png)
+
+![terima casper](assets/soal7-terima-casper.png)
+
+![terima balthasar](assets/soal7-terima-balthasar.png)
+
+![terima melchior](assets/soal7-terima-melchior.png)
 
 ## Soal 8
 
@@ -473,7 +539,7 @@ Kunci pintu depan terverifikasi programatik: satu-satunya `ACCEPT` pada `INPUT -
 | Jalur | Isi |
 |---|---|
 | `assets/` | Pohon VLSM dan screenshot bukti tiap soal (`soalN-*.png`) |
-| `inits/` | Init script setiap node (`/root/init.sh`); generator & pusher ada di `Praktikum Modul 5/inits/` di luar repo |
+| `inits/` | Init script setiap node (`/root/init.sh`) |
 | `bukti/soal2/` | Inventori topologi, `ip -br` + ip_forward 17 router, ping 2 ujung 16 link |
 | `bukti/soal3/` | `ip route show` 17 router (48 rute terverifikasi), IP sementara node uji, 6 ping bukti |
 | `bukti/soal4/` | Rule NAT Gendo, ping internet/DNS Armisael & Lilith, counter MASQUERADE per flow |

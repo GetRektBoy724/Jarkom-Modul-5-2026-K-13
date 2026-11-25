@@ -1,0 +1,9 @@
+# Adam ping gateway 10.70.4.73
+PING 10.70.4.73 (10.70.4.73) 56(84) bytes of data.
+64 bytes from 10.70.4.73: icmp_seq=1 ttl=64 time=1.04 ms
+64 bytes from 10.70.4.73: icmp_seq=2 ttl=64 time=0.432 ms
+
+--- 10.70.4.73 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1001ms
+rtt min/avg/max/mdev = 0.432/0.735/1.038/0.303 ms
+

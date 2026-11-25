@@ -1,0 +1,11 @@
+# Pen-Pen (soal 6)
+eth0             UNKNOWN        10.70.3.195/27 fe80::42:feff:fe41:6400/64 
+default via 10.70.3.193 dev eth0 
+
+
+# /etc/network/interfaces (persist):
+iface eth0 inet static
+    address 10.70.3.195
+    netmask 255.255.255.224
+    gateway 10.70.3.193
+

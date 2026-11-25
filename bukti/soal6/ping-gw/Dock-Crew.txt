@@ -1,0 +1,9 @@
+# Dock-Crew ping gateway 10.70.4.33
+PING 10.70.4.33 (10.70.4.33) 56(84) bytes of data.
+64 bytes from 10.70.4.33: icmp_seq=1 ttl=64 time=1.60 ms
+64 bytes from 10.70.4.33: icmp_seq=2 ttl=64 time=0.385 ms
+
+--- 10.70.4.33 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1001ms
+rtt min/avg/max/mdev = 0.385/0.990/1.595/0.605 ms
+

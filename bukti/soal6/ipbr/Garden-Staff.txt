@@ -1,0 +1,11 @@
+# Garden-Staff (soal 6)
+eth0             UNKNOWN        10.70.4.2/27 fe80::42:79ff:fecd:9b00/64 
+default via 10.70.4.1 dev eth0 
+
+
+# /etc/network/interfaces (persist):
+iface eth0 inet static
+    address 10.70.4.2
+    netmask 255.255.255.224
+    gateway 10.70.4.1
+

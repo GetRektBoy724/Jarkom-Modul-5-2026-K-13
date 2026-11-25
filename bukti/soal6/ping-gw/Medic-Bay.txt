@@ -1,0 +1,9 @@
+# Medic-Bay ping gateway 10.70.3.193
+PING 10.70.3.193 (10.70.3.193) 56(84) bytes of data.
+64 bytes from 10.70.3.193: icmp_seq=1 ttl=64 time=0.710 ms
+64 bytes from 10.70.3.193: icmp_seq=2 ttl=64 time=0.581 ms
+
+--- 10.70.3.193 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1041ms
+rtt min/avg/max/mdev = 0.581/0.645/0.710/0.064 ms
+

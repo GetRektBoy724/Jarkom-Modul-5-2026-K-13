@@ -1,0 +1,9 @@
+# Magi-Casper: paket & listener (soal 7)
+/usr/bin/nc
+iptables
+netcat-traditional
+
+
+# ss -ltn:
+LISTEN 0      1            0.0.0.0:5000      0.0.0.0:*   
+

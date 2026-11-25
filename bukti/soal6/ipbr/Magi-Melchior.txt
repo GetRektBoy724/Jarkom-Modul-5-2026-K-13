@@ -1,0 +1,11 @@
+# Magi-Melchior (soal 6)
+eth0             UNKNOWN        10.70.4.60/29 fe80::42:7eff:fe7d:d900/64 
+default via 10.70.4.57 dev eth0 
+
+
+# /etc/network/interfaces (persist):
+iface eth0 inet static
+    address 10.70.4.60
+    netmask 255.255.255.248
+    gateway 10.70.4.57
+

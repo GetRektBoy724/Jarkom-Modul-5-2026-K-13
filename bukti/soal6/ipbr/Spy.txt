@@ -1,0 +1,11 @@
+# Spy (soal 6)
+eth0             UNKNOWN        10.70.4.102/30 fe80::42:e8ff:fe05:1e00/64 
+default via 10.70.4.101 dev eth0 
+
+
+# /etc/network/interfaces (persist):
+iface eth0 inet static
+    address 10.70.4.102
+    netmask 255.255.255.252
+    gateway 10.70.4.101
+

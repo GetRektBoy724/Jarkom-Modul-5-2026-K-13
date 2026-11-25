@@ -1,0 +1,9 @@
+# Pen-Pen ping gateway 10.70.3.193
+PING 10.70.3.193 (10.70.3.193) 56(84) bytes of data.
+64 bytes from 10.70.3.193: icmp_seq=1 ttl=64 time=1.96 ms
+64 bytes from 10.70.3.193: icmp_seq=2 ttl=64 time=0.398 ms
+
+--- 10.70.3.193 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1001ms
+rtt min/avg/max/mdev = 0.398/1.178/1.959/0.780 ms
+

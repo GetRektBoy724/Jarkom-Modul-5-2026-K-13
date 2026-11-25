@@ -1,0 +1,11 @@
+# Zeruel (soal 6)
+eth0             UNKNOWN        10.70.4.82/29 fe80::42:3cff:fea3:7800/64 
+default via 10.70.4.81 dev eth0 
+
+
+# /etc/network/interfaces (persist):
+iface eth0 inet static
+    address 10.70.4.82
+    netmask 255.255.255.248
+    gateway 10.70.4.81
+

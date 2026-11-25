@@ -1,0 +1,9 @@
+# Magi-Melchior ping gateway 10.70.4.57
+PING 10.70.4.57 (10.70.4.57) 56(84) bytes of data.
+64 bytes from 10.70.4.57: icmp_seq=1 ttl=64 time=0.658 ms
+64 bytes from 10.70.4.57: icmp_seq=2 ttl=64 time=0.456 ms
+
+--- 10.70.4.57 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1014ms
+rtt min/avg/max/mdev = 0.456/0.557/0.658/0.101 ms
+

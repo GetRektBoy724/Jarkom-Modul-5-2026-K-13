@@ -1,0 +1,11 @@
+# Tokyo3-Core (soal 6)
+eth0             UNKNOWN        10.70.4.106/30 fe80::42:f0ff:fe6e:e600/64 
+default via 10.70.4.105 dev eth0 
+
+
+# /etc/network/interfaces (persist):
+iface eth0 inet static
+    address 10.70.4.106
+    netmask 255.255.255.252
+    gateway 10.70.4.105
+

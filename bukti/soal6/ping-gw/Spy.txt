@@ -1,0 +1,9 @@
+# Spy ping gateway 10.70.4.101
+PING 10.70.4.101 (10.70.4.101) 56(84) bytes of data.
+64 bytes from 10.70.4.101: icmp_seq=1 ttl=64 time=0.716 ms
+64 bytes from 10.70.4.101: icmp_seq=2 ttl=64 time=0.397 ms
+
+--- 10.70.4.101 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1019ms
+rtt min/avg/max/mdev = 0.397/0.556/0.716/0.159 ms
+
