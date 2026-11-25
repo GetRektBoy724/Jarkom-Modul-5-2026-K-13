@@ -187,17 +187,60 @@ ip route show | grep -q "10.70.4.168/30 via 10.70.4.126" || echo "INIT_FAIL:rout
 printf 'nameserver 8.8.8.8\n' > /etc/resolv.conf
 grep -q "^nameserver 8.8.8.8" /etc/resolv.conf || echo "INIT_FAIL:resolv"
 
-# 8. NAT MASQUERADE (soal 4: pintu keluar tunggal eth0;
-# hanya prefix internal yang diterjemahkan; antar-LAN tidak
-# tersentuh rule ini karena egress bukan eth0; MASQUERADE tahan
-# pergantian IP NAT1 karena membaca IP interface per paket)
+# 8. gendo.sh: firewall + NAT pintu keluar (soal 4-5)
+cat > /root/gendo.sh <<'GEOF'
+#!/bin/sh
+# gendo.sh - modul 5 K-13: pintu keluar tunggal Geofront
+# soal 4: NAT MASQUERADE (hanya prefix internal, tahan ganti IP NAT1)
+# soal 5: policy INPUT/FORWARD DROP + empat izin + loopback + DHCP
+set -u
+
+log() { echo "[gendo.sh] $*"; }
+
 if ! command -v iptables >/dev/null 2>&1; then
+    log "iptables belum ada - pasang via apt"
     apt-get update -qq >/dev/null 2>&1 || true
     DEBIAN_FRONTEND=noninteractive apt-get install -y -qq iptables >/dev/null 2>&1 || true
 fi
-iptables -t nat -C POSTROUTING -o eth0 -s 10.70.0.0/16 -j MASQUERADE 2>/dev/null \
-  || iptables -t nat -A POSTROUTING -o eth0 -s 10.70.0.0/16 -j MASQUERADE
-iptables -t nat -S POSTROUTING | grep -F -- '-s 10.70.0.0/16' | grep -qF -- "MASQUERADE" || echo "INIT_FAIL:nat-masquerade"
+
+ipt()  { iptables -C "$@" 2>/dev/null        || iptables -A "$@"; }
+iptn() { iptables -t nat -C "$@" 2>/dev/null || iptables -t nat -A "$@"; }
+
+# 1. kunci pintu depan (soal 5): boleh keluar, tidak boleh dimasuki
+iptables -P INPUT DROP
+iptables -P FORWARD DROP
+
+# 2. (a) balasan koneksi yang sudah ada
+ipt INPUT   -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+ipt FORWARD -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+
+# 3. loopback tetap jalan
+ipt INPUT -i lo -j ACCEPT
+
+# 4. DHCP dari NAT1 tetap jalan (renewal: bootps -> bootpc di eth0)
+ipt INPUT -i eth0 -p udp --sport 67 --dport 68 -j ACCEPT
+
+# 5. (d) traffic dari jaringan internal ke Gendo sendiri
+ipt INPUT -s 10.70.0.0/16 -j ACCEPT
+
+# 6. (b) traffic dari jaringan internal ke internet (eth0)
+ipt FORWARD -s 10.70.0.0/16 -o eth0 -j ACCEPT
+
+# 7. (c) traffic antar-LAN
+ipt FORWARD -s 10.70.0.0/16 -d 10.70.0.0/16 -j ACCEPT
+
+# 8. soal 4: hanya prefix internal yang diterjemahkan alamatnya
+iptn POSTROUTING -o eth0 -s 10.70.0.0/16 -j MASQUERADE
+
+log "iptables -S:"
+iptables -S
+iptables -t nat -S
+log "done."
+GEOF
+chmod 755 /root/gendo.sh && sh /root/gendo.sh
+test -x /root/gendo.sh || echo "INIT_FAIL:gendo-sh"
+iptables -S INPUT | grep -q -- "-P INPUT DROP" || echo "INIT_FAIL:policy-input"
+iptables -S FORWARD | grep -q -- "-P FORWARD DROP" || echo "INIT_FAIL:policy-forward"
 
 # 9. status ringkasan
 log "ip -br addr:"

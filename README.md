@@ -238,11 +238,53 @@ Catatan semantik yang diverifikasi forensik (tcpdump pada eth0 Gendo): masquerad
 
 ### Konfigurasi
 
-*(akan diisi)*
+Sesuai ketentuan soal, seluruh konfigurasi pintu keluar ditulis dalam **`/root/gendo.sh`** (ditulis & dijalankan oleh init Gendo setiap boot; NAT soal 4 ikut dipindah ke file ini agar satu file mengelola satu pintu keluar). Rule dibuat idempoten lewat helper `ipt` (`iptables -C ... || iptables -A ...`) sehingga eksekusi berulang tidak menduplikasi rule:
+
+```sh
+# kunci pintu depan: boleh keluar, tidak boleh dimasuki
+iptables -P INPUT DROP
+iptables -P FORWARD DROP
+
+# (a) balasan koneksi yang sudah ada
+ipt INPUT   -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+ipt FORWARD -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+
+# loopback tetap jalan
+ipt INPUT -i lo -j ACCEPT
+
+# DHCP dari NAT1 tetap jalan (renewal: bootps -> bootpc di eth0)
+ipt INPUT -i eth0 -p udp --sport 67 --dport 68 -j ACCEPT
+
+# (d) traffic dari jaringan internal ke Gendo sendiri
+ipt INPUT -s 10.70.0.0/16 -j ACCEPT
+
+# (b) traffic dari jaringan internal ke internet (eth0)
+ipt FORWARD -s 10.70.0.0/16 -o eth0 -j ACCEPT
+
+# (c) traffic antar-LAN
+ipt FORWARD -s 10.70.0.0/16 -d 10.70.0.0/16 -j ACCEPT
+
+# soal 4: hanya prefix internal yang diterjemahkan alamatnya
+iptn POSTROUTING -o eth0 -s 10.70.0.0/16 -j MASQUERADE
+```
+
+Koneksi baru dari sisi NAT1 tidak memiliki rule ACCEPT mana pun di `INPUT eth0` selain DHCP (port 67→68), sehingga jatuh ke policy DROP — pintu depan benar-benar dikunci rapat.
+
+Catatan bentuk kanonik: `iptables -S` pada iptables-nft (v1.8.11) menampilkan state Normalisasi alfabetis `RELATED,ESTABLISHED` dan menyisipkan nama modul eksplisit (`-m conntrack`, `-m udp`); verifikasi string rule mengikuti bentuk kanonik tersebut.
 
 ### Verifikasi
 
-*(akan diisi)*
+`iptables -S` Gendo diverifikasi cocok pada seluruh 10 aturan (policy INPUT/FORWARD DROP, established×2, loopback, DHCP, internal→Gendo, internal→internet, antar-LAN, MASQUERADE — [`bukti/soal5/iptables-s.txt`](bukti/soal5/iptables-s.txt)):
+
+![gendo.sh](assets/soal5-gendo-sh.png)
+
+![iptables -S](assets/soal5-iptables-S.png)
+
+Kunci pintu depan terverifikasi programatik: satu-satunya `ACCEPT` pada `INPUT -i eth0` adalah UDP 67→68 (DHCP), sehingga koneksi baru dari NAT1 ditolak policy; loopback dan lease DHCP eth0 tetap hidup.
+
+**Regresi soal 2-4 tetap jalan setelah firewall dipasang** ([`bukti/soal5/ping/`](bukti/soal5/ping)): antar-LAN Armisael→Lilith OK, internet dari Armisael dan Lilith OK, dan counter MASQUERADE naik (14 → 16, dua koneksi baru):
+
+![armisael ping 8](assets/soal5-armisael-ping-8.png)
 
 ## Soal 6
 
