@@ -1,0 +1,5 @@
+# Pen-Pen:80 - dari Lilith
+$ nc -w 3 10.70.3.195 80
+Welcome to Pen-Pen
+RC=0
+

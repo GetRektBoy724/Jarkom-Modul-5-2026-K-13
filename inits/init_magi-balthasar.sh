@@ -41,12 +41,12 @@ if ! dpkg -s netcat-traditional >/dev/null 2>&1 || ! dpkg -s iptables >/dev/null
     DEBIAN_FRONTEND=noninteractive apt-get install -y -qq netcat-traditional iptables >/dev/null 2>&1 || true
 fi
 if ! ss -ltn | grep -q ':5000 '; then
-    nohup sh -c 'while true; do nc -l -p 5000 >> /root/recv-5000.txt 2>&1; done' >/dev/null 2>&1 &
+    setsid nohup sh -c 'while true; do nc -l -p 5000 >> /root/recv-5000.txt 2>&1; done' >/dev/null 2>&1 &
     sleep 1
 fi
 ss -ltn | grep -q ':5000 ' || echo INIT_FAIL:listen-5000
 if ! ss -ltn | grep -q ':5001 '; then
-    nohup sh -c 'while true; do nc -l -p 5001 >> /root/recv-5001.txt 2>&1; done' >/dev/null 2>&1 &
+    setsid nohup sh -c 'while true; do nc -l -p 5001 >> /root/recv-5001.txt 2>&1; done' >/dev/null 2>&1 &
     sleep 1
 fi
 ss -ltn | grep -q ':5001 ' || echo INIT_FAIL:listen-5001

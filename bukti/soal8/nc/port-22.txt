@@ -1,0 +1,4 @@
+# port 22 Pen-Pen dari Lilith (harus langsung gagal)
+# durasi: 0.4s
+RC=1
+

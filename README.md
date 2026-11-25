@@ -382,11 +382,49 @@ Dari Lilith, pesan terkirim ke Casper:5000, Balthasar:5000 dan **:5001**, serta 
 
 ### Konfigurasi
 
-*(akan diisi)*
+Sebelum dilindungi, Pen-Pen dan Tokyo3-Core harus melayani dulu agar kondisi normalnya diketahui. Kedua node memasang **xinetd** lewat `/root/init.sh` (blok `# 5. layanan soal 8`): jawaban disimpan sebagai file teks polos, dan xinetd sebagai supervisor melayani setiap koneksi dengan `/bin/cat` isi file tersebut — **menjawab lalu menutup**, dan otomatis menerima koneksi berikutnya tanpa perlu loop.
+
+```sh
+printf '%s\n' 'Welcome to Pen-Pen' > /root/greet-80.txt   # Tokyo3-Core: namanya sendiri
+
+cat > /etc/xinetd.d/greet-80 <<'XEOF'
+service greet-80
+{
+    type        = UNLISTED
+    port        = 80
+    protocol    = tcp
+    socket_type = stream
+    wait        = no
+    user        = root
+    server      = /bin/cat
+    server_args = /root/greet-80.txt
+    disable     = no
+}
+XEOF
+
+xinetd -stayalive        # port 8080 Tokyo3-Core: file jawaban 'syifa imutz'
+```
+
+Dua pembelajaran implementasi yang didokumentasikan di init: (1) jawaban `Welcome to {hostname}` dievaluasi statis per node saat init dijalankan — `${hostname}` literal soal, bukan substitusi runtime; (2) xinetd dipilih setelah dua alternatif lain terbukti rapuh di container debinet: `nc -e` tidak tersedia pada nc OpenBSD bawaan (netcat-traditional tidak menggantikan biner nc), dan loop `sh -c 'while ... nc -l'` mati bersama penutupan sesi console PTY meski telah diberi `setsid nohup` — daemon xinetd dengan `-stayalive` bertahan lintas sesi dan melayani koneksi berikutnya tanpa pernah wedge.
 
 ### Verifikasi
 
-*(akan diisi)*
+Dari Lilith (`nc -w`, tiga ronde berulang untuk membuktikan layanan tidak wedge): ketiga layanan menjawab tepat setiap rondenya, dan port 22 langsung ditolak dalam 0.4 detik — bukan menggantung ([bukti/soal8/nc/](bukti/soal8/nc), ringkasan di [ringkasan-verifikasi.md](bukti/soal8/ringkasan-verifikasi.md)):
+
+| Uji | Harapan | Hasil |
+|---|---|---|
+| Pen-Pen:80 | `Welcome to Pen-Pen` | OK |
+| Tokyo3-Core:80 | `Welcome to Tokyo3-Core` | OK |
+| Tokyo3-Core:8080 | `syifa imutz` | OK |
+| Pen-Pen:22 (tidak dilayani) | langsung gagal, tidak menggantung | GAGAL dalam 0.4s (RC=1) |
+
+![pen-pen 80](assets/soal8-penpen-80.png)
+
+![tokyo3-core 80](assets/soal8-tokyo3core-80.png)
+
+![tokyo3-core 8080](assets/soal8-tokyo3core-8080.png)
+
+![port 22 gagal](assets/soal8-port22-gagal.png)
 
 ## Soal 9
 
