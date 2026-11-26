@@ -43,7 +43,7 @@ BASE = os.environ.get("GNS3_BASE", "http://10.4.89.246")
 USERNAME = os.environ.get("GNS3_USER", "K-13")
 PASSWORD = os.environ.get("GNS3_PASS", "K-13@GNS3")
 PROJECT_NAME = "K-13-MODUL-5"
-DELAY_RANGE = (0.0, 0.0)
+DELAY_RANGE = (30.0, 60.0)
 TIMEOUT = (10.0, 120.0)
 
 RESULT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "hasil")
