@@ -428,15 +428,53 @@ Dari Lilith (`nc -w`, tiga ronde berulang untuk membuktikan layanan tidak wedge)
 
 ## Soal 9
 
-> Jalankan break_routing.sh di Shigeru. Lilith tidak mendapat jawaban dari Armisael, padahal Armisael masih bisa ping gateway-nya sendiri. Temukan penyebab, perbaiki, dan jelaskan.
+> Jalankan break_routing.sh di Shigeru. Lilith tidak mendapat jawaban dari Armisael, padahal Armisael masih bisa ping gateway-nya sendiri. Temukan semua penyebab, perbaiki, dan jelaskan.
 
 ### Konfigurasi
 
-*(akan diisi)*
+Script sabotase asisten dijalankan **tanpa dibaca isinya** (`soal9.py break` — file didorong sebagai `/root/break_routing.sh` Shigeru lalu dieksekusi; output: "Script sudah dirusak"). Gejala direproduksi (`soal9.py symptom`): Armisael masih bisa ping gateway-nya (10.70.4.81) — koneksi direct tanpa forwarding — tetapi Lilith tidak mendapat jawaban dari Armisael.
+
+Diagnosis dikerjakan dengan **membandingkan Shigeru terhadap kondisi normal** (`soal9.py diagnose` — tabel rute soal 3, ip_forward, policy routing, iptables), bukan membaca break script. Ditemukan **empat sabotase sekaligus**:
+
+| # | Temuan (diagnose) | Efek |
+|---|---|---|
+| 1 | `ip_forward = 0` | Shigeru berhenti meneruskan paket sama sekali |
+| 2 | default route dihapus (normal: `via 10.70.4.125` ke Gendo) | Tidak ada jalur keluar cabang ke jaringan lain |
+| 3 | `blackhole 10.70.4.72/29` ditambahkan | Paket ke subnet Dogma langsung dibuang hening |
+| 4 | `ip rule add iif eth1 lookup 100 priority 90` + `unreachable default` di tabel 100 | Seluruh trafik **masuk dari LAN Monolith** dialihkan ke tabel unreachable — paket dari Armisael dijamin drop dengan pesan ICMP unreachable |
+
+Kombinasi #2 dan #4 menjelaskan gejala ganda: ping Lilith→Armisael menemui jalur yang diarahkan ke tabel unreachable, sementara balasan dari sisi Monolith juga tidak punya jalur balik.
+
+Pemulihan (`soal9.py restore`) mengembalikan seluruh temuan secara berurutan: `ip_forward=1`, re-eksekusi `/root/apply_routes_shigeru.sh` (artefak soal 3), penghapusan rute blackhole/unreachable, penghapusan `ip rule` non-standar (pref 90), dan flush tabel 100 — lalu memastikan tidak ada rule DROP/REJECT liar.
+
+**Alat per-soal** (`soal9.py` + `verify_soal9.py`, kode lengkap di [`assets/soal_9_scripts/`](assets/soal_9_scripts)):
+
+| Fase | Node | Command yang dijalankan | Cek |
+|---|---|---|---|
+| `break <file>` | Shigeru | push file asisten → `sh /root/break_routing.sh` | isi tidak dibaca/dicetak; output eksekusi disimpan |
+| `symptom` | Armisael + Lilith | `ping -c 3 -W 2 10.70.4.81` (Armisael→gw) dan `ping -c 3 -W 2 10.70.4.83` (Lilith→Armisael) | gw harus OK, Lilith harus GAGAL (sesuai narasi) |
+| `diagnose` | Shigeru | `ip route show` + `ip rule show` + `ip route show table 100` + `cat /proc/sys/net/ipv4/ip_forward` + `iptables -S` + `ip -br link` + `sysctl net.ipv4.conf.all.rp_filter` | diff terhadap kondisi normal soal-3: rute hilang, blackhole/unreachable, rule liar, ip rule di luar 3 standar |
+| `restore` | Shigeru | `sysctl -w net.ipv4.ip_forward=1` → `sh /root/apply_routes_shigeru.sh` → `ip route del <tipe> <prefix>` tiap blackhole/unreachable → `ip rule del pref <N>` tiap non-standar → `ip route flush table 100` → verifikasi `iptables -S` tanpa DROP | mencocokkan seluruh temuan diagnose satu per satu |
+| `verify` | Lilith + Armisael + Shigeru | `ping 10.70.4.83` (Lilith), `ip route show` + `ip rule show` + `ip_forward` (Shigeru), `ping 8.8.8.8` (Armisael, regresi) | 5 pemeriksaan: syarat soal, Shigeru normal, tanpa rule liar, ip rule standar, regresi internet |
 
 ### Verifikasi
 
-*(akan diisi)*
+Setelah pemulihan ([`bukti/soal9/`](bukti/soal9) — `break-output.txt`, `symptom.txt`, `diagnose.txt`, `verify.txt`, ringkasan):
+
+| Pemeriksaan | Hasil |
+|---|---|
+| Lilith → ping Armisael (syarat soal) | OK |
+| Shigeru: default via Gendo + LAN14 via Makoto + ip_forward=1 | OK |
+| Shigeru: tanpa rule DROP liar, ip rule hanya 3 standar | OK |
+| Regresi: Armisael → 8.8.8.8 (NAT & firewall utuh) | OK |
+
+![gejala](assets/soal9-symptom.png)
+
+![diagnose](assets/soal9-diagnose.png)
+
+![restore](assets/soal9-restore.png)
+
+![verify](assets/soal9-verify.png)
 
 ## Soal 10
 
@@ -444,11 +482,53 @@ Dari Lilith (`nc -w`, tiga ronde berulang untuk membuktikan layanan tidak wedge)
 
 ### Konfigurasi
 
-*(akan diisi)*
+Script sabotase asisten yang sama dijalankan di dua node (fase `break` soal10.py — isi tidak dibaca saat eksekusi). Gejala direproduksi (`symptom`): Unit-01 (Cage) tidak bisa ping 8.8.8.8, Spy (Intel) tetap bisa, dan ping Cage→Lilith normal — persis narasi soal.
+
+Diagnosis (`diagnose`) + tracing tcpdump pada tiga titik (Misato eth0, Gendo eth7, Gendo eth0) menemukan **dua sabotase NAT yang saling mengunci**:
+
+| # | Node | Temuan | Efek |
+|---|---|---|---|
+| 1 | Misato | `SNAT --to-source 172.31.99.1` untuk `10.70.4.64/29` (Cage) keluar eth0, kecuali tujuan `10.70.0.0/16` | Paket dari Cage ke internet berangkat dengan alamat ilegal `172.31.99.1` — tak bisa dibalas |
+| 2 | Gendo | `RETURN` di posisi 1 POSTROUTING, khusus `-s 10.70.4.64/29 -o eth0` | Paket dari Cage **bypass MASQUERADE** — keluar internet dengan alamat internal `10.70.4.66` yang tak dirutekan balik |
+| 3 | Gendo + Misato | Conntrack kotor (entry `172.31.99.1`) | Koneksi baru tetap diblokir oleh entry lama sampai conntrack diflush |
+
+Tcpdump membuktikan: paket tiba di eth0 Gendo dengan sumber masih `10.70.4.66` — RETURN menjaringnya sebelum MASQUERADE sempat bekerja.
+
+**Jawaban konsep soal**:
+- **Kenapa Cage terdampak tapi Intel tidak**: sabotase mengincar *jalur* Cage secara spesifik (subnet `10.70.4.64/29`). Kedua rule men-scope subnet Cage pada dua hop berbeda (Misato SNAT + Gendo RETURN). Spy di Intel (`10.70.4.100/30`) melalui jalur Kaji→Gendo yang tidak melintasi Misato dan tidak match scope rule sabotase.
+- **Di router mana alamat sumber diterjemahkan**: di **Gendo** — satu-satunya router dengan rule MASQUERADE. Misato hanya router biasa tanpa NAT; verifikasi konfirmasi tabel nat Misato bersih dan counter MASQUERADE Gendo bertambah setiap kali node internal mengirim ke internet.
+
+Pemulihan (`restore`): buang seluruh rule NAT non-MASQUERADE-scope di kedua node, flush conntrack, re-eksekusi `/root/init.sh`.
+
+**Alat per-soal** (`soal10.py` + `verify_soal10.py`, kode lengkap di [`assets/soal_10_scripts/`](assets/soal_10_scripts)):
+
+| Fase | Node | Command yang dijalankan | Cek |
+|---|---|---|---|
+| `break <file>` | Misato + Gendo | push file asisten → `sh /root/break_nat.sh` di **kedua node** | isi tidak dibaca; output per node disimpan |
+| `symptom` | Unit-01 + Spy | `ping -c 3 -W 2 8.8.8.8` dari Unit-01 dan Spy; `ping -c 3 -W 2 10.70.4.74` dari Unit-01 | Unit-01 harus GAGAL, Spy harus OK, antar-LAN harus OK (narasi soal) |
+| `diagnose` | Misato + Gendo | `iptables -t nat -S` + `iptables -S` + `ip route show default` + `ip_forward` + `nft list table ip nat` (khusus Gendo) | rule NAT non-MASQUERADE, DROP/REJECT liar, forwarding, counter nft |
+| `restore` | Misato + Gendo | `iptables -t nat -S POSTROUTING` difilter → rule non-scope dihapus → `conntrack -F` → `sh /root/init.sh` | nat liar bersih, conntrack flush, init tanpa INIT_FAIL |
+| `verify` | Unit-01 + Spy + Gendo + Misato | `ping 8.8.8.8` (Unit-01, Spy), `ping 10.70.4.74` (Unit-01), `iptables -t nat -S` + counter nft sebelum/sesudah ping (Gendo), `iptables -t nat -S` (Misato) | 6 pemeriksaan: syarat soal, tidak terdampak, antar-LAN, MASQUERADE + counter, Misato bersih |
 
 ### Verifikasi
 
-*(akan diisi)*
+Setelah pemulihan ([`bukti/soal10/`](bukti/soal10) — `symptom.txt`, `diagnose.txt`, `verify.txt`, ringkasan):
+
+| Pemeriksaan | Hasil |
+|---|---|
+| Unit-01 → 8.8.8.8 (syarat soal) | OK |
+| Spy → 8.8.8.8 (tidak terdampak) | OK |
+| Unit-01 → Lilith (antar-LAN) | OK |
+| Gendo: MASQUERADE utuh + counter naik (delta +1 flow) | OK |
+| Misato: tabel nat BERSIH (NAT hanya di Gendo) | OK |
+
+![symptom](assets/soal10-symptom.png)
+
+![diagnose](assets/soal10-diagnose.png)
+
+![restore](assets/soal10-restore.png)
+
+![verify](assets/soal10-verify.png)
 
 ## Soal 11
 
@@ -582,4 +662,5 @@ Dari Lilith (`nc -w`, tiga ronde berulang untuk membuktikan layanan tidak wedge)
 | `bukti/soal3/` | `ip route show` 17 router (48 rute terverifikasi), IP sementara node uji, 6 ping bukti |
 | `bukti/soal4/` | Rule NAT Gendo, ping internet/DNS Armisael & Lilith, counter MASQUERADE per flow |
 | `gns3/` | Export project GNS3 *(menyusul di akhir pengerjaan)* |
+| `assets/soal_9_scripts/`, `assets/soal_10_scripts/` | Script eksekutor & verifikasi soal sabotase (9–10) |
 | Spreadsheet | [Modul 5 - Operation Geofront - K-13](https://docs.google.com/spreadsheets/d/1MhwS-NdOhFuMhcFcdckIFui4IpnK9L1RyFxM_VXH_7U) |

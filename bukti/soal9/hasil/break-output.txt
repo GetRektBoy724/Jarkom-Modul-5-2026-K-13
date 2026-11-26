@@ -1,0 +1,4 @@
+# output eksekusi break_routing.sh di Shigeru
+Script sudah dirusak
+RC=0
+

@@ -1,0 +1,52 @@
+# verifikasi soal 10 - 2026-11-26 20:01:46
+
+## unit01-internet (Unit-01 -> 8.8.8.8)
+PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=110 time=22.0 ms
+64 bytes from 8.8.8.8: icmp_seq=2 ttl=110 time=22.3 ms
+64 bytes from 8.8.8.8: icmp_seq=3 ttl=110 time=22.4 ms
+
+--- 8.8.8.8 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2002ms
+rtt min/avg/max/mdev = 22.043/22.231/22.387/0.142 ms
+
+
+## spy-internet (Spy -> 8.8.8.8)
+PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=110 time=22.1 ms
+64 bytes from 8.8.8.8: icmp_seq=2 ttl=110 time=22.0 ms
+64 bytes from 8.8.8.8: icmp_seq=3 ttl=110 time=22.5 ms
+
+--- 8.8.8.8 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2002ms
+rtt min/avg/max/mdev = 21.971/22.180/22.467/0.209 ms
+
+
+## unit01-lilith (Unit-01 -> 10.70.4.74)
+PING 10.70.4.74 (10.70.4.74) 56(84) bytes of data.
+64 bytes from 10.70.4.74: icmp_seq=1 ttl=60 time=1.64 ms
+64 bytes from 10.70.4.74: icmp_seq=2 ttl=60 time=0.905 ms
+64 bytes from 10.70.4.74: icmp_seq=3 ttl=60 time=1.98 ms
+
+--- 10.70.4.74 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 0.905/1.506/1.975/0.446 ms
+
+
+## Gendo iptables -t nat -S
+-P PREROUTING ACCEPT
+-P INPUT ACCEPT
+-P OUTPUT ACCEPT
+-P POSTROUTING ACCEPT
+-A POSTROUTING -s 10.70.0.0/16 -o eth0 -j MASQUERADE
+
+
+## counter MASQUERADE Gendo
+sebelum=46 sesudah=47 delta=1
+
+## Misato iptables -t nat -S
+-P PREROUTING ACCEPT
+-P INPUT ACCEPT
+-P OUTPUT ACCEPT
+-P POSTROUTING ACCEPT
+

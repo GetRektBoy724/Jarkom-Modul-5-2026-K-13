@@ -1,0 +1,31 @@
+# Gejala soal 10 - 2026-11-26 19:50:16
+
+## Unit-01 (Cage) ping 8.8.8.8
+PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
+
+--- 8.8.8.8 ping statistics ---
+3 packets transmitted, 0 received, 100% packet loss, time 2069ms
+
+
+
+## Spy (Intel) ping 8.8.8.8
+PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=110 time=22.7 ms
+64 bytes from 8.8.8.8: icmp_seq=2 ttl=110 time=22.2 ms
+64 bytes from 8.8.8.8: icmp_seq=3 ttl=110 time=22.8 ms
+
+--- 8.8.8.8 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2002ms
+rtt min/avg/max/mdev = 22.178/22.554/22.830/0.275 ms
+
+
+## Unit-01 ping Lilith (10.70.4.74)
+PING 10.70.4.74 (10.70.4.74) 56(84) bytes of data.
+64 bytes from 10.70.4.74: icmp_seq=1 ttl=60 time=1.43 ms
+64 bytes from 10.70.4.74: icmp_seq=2 ttl=60 time=1.10 ms
+64 bytes from 10.70.4.74: icmp_seq=3 ttl=60 time=1.00 ms
+
+--- 10.70.4.74 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 1.003/1.176/1.430/0.183 ms
+

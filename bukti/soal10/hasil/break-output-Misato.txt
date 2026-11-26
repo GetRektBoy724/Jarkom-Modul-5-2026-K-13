@@ -1,0 +1,4 @@
+# output break_nat.sh di Misato
+Script sudah dirusak
+RC=0
+

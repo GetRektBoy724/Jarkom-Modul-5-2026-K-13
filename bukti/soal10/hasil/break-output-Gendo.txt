@@ -1,0 +1,4 @@
+# output break_nat.sh di Gendo
+Script sudah dirusak
+RC=0
+
