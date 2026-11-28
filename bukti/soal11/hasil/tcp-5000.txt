@@ -1,0 +1,9 @@
+# pesan: ghost-alive-175828
+# kirim:
+RC=0
+
+# recv:
+pesan-dari-lilith-160116-Magi-Casper-port5000
+ghost-alive-175153
+ghost-alive-175828
+

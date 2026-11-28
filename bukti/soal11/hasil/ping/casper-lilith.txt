@@ -1,0 +1,10 @@
+# casper-lilith: Magi-Casper -> 10.70.4.74 (harapan: OK)
+PING 10.70.4.74 (10.70.4.74) 56(84) bytes of data.
+64 bytes from 10.70.4.74: icmp_seq=1 ttl=62 time=0.513 ms
+64 bytes from 10.70.4.74: icmp_seq=2 ttl=62 time=0.456 ms
+64 bytes from 10.70.4.74: icmp_seq=3 ttl=62 time=0.695 ms
+
+--- 10.70.4.74 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2074ms
+rtt min/avg/max/mdev = 0.456/0.554/0.695/0.101 ms
+

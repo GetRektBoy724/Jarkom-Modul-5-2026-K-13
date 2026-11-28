@@ -1,0 +1,18 @@
+# diagnose soal 12 (Magi-Casper) - 2026-11-28 20:07:49
+
+## iptables -S INPUT
+-P INPUT DROP
+-A INPUT -i lo -j ACCEPT
+-A INPUT -p icmp -j DROP
+
+
+## iptables -L INPUT -v -n --line-numbers
+Chain INPUT (policy DROP 2 packets, 120 bytes)
+num   pkts bytes target     prot opt in     out     source               destination         
+1        0     0 ACCEPT     all  --  lo     *       0.0.0.0/0            0.0.0.0/0           
+2        6   504 DROP       icmp --  *      *       0.0.0.0/0            0.0.0.0/0           
+
+
+## conntrack count
+(conntrack tools tidak ada)
+

@@ -532,27 +532,94 @@ Setelah pemulihan ([`bukti/soal10/`](bukti/soal10) — `symptom.txt`, `diagnose.
 
 ## Soal 11
 
-> Casper tidak boleh di-ping siapa pun (termasuk tetangga satu switch), tapi Casper boleh mem-ping keluar dan layanan TCP 5000 tetap hidup.
+> Casper harus jadi hantu: tidak ada perangkat lain yang boleh mem-ping Casper, termasuk yang satu switch. Casper sendiri tetap boleh mem-ping siapa saja. Layanan TCP 5000 Casper tetap hidup.
 
 ### Konfigurasi
 
-*(akan diisi)*
+Firewall di Magi-Casper dipasang lewat init-nya (blok `# 6. soal 11`). Prinsip: **policy INPUT DROP** dengan hanya tiga pintu masuk — loopback, balasan koneksi yang sudah ada, dan TCP 5000:
+
+```sh
+iptf() { iptables -C $@ 2>/dev/null || iptables -A $@; }   # idempoten
+iptables -P INPUT DROP
+iptf INPUT -i lo -j ACCEPT
+iptf INPUT -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+iptf INPUT -p tcp --dport 5000 -j ACCEPT
+```
+
+Semantik "hantu" tercapai lewat dua sisi rule yang sama:
+
+- **Ping ke Casper gagal**: echo-request yang masuk tidak cocok dengan satu pun allow — jatuh ke policy DROP. Berlaku untuk semua sumber, termasuk Magi-Balthasar/Melchior yang satu switch.
+- **Ping dari Casper berhasil**: echo-request keluar tidak tersentuh (chain OUTPUT), dan balasannya kembali sebagai koneksi ESTABLISHED — diterima rule conntrack.
+- **TCP 5000 tetap hidup**: rule `--dport 5000` menjaga listener soal 7 tetap dapat diakses — Casper hantu, bukan mati.
 
 ### Verifikasi
 
-*(akan diisi)*
+6/6 uji lolos ([`bukti/soal11/`](bukti/soal11) — `ping/`, `tcp-5000.txt`, `iptables-casper.txt`, ringkasan):
+
+| Uji | Harapan | Hasil |
+|---|---|---|
+| Balthasar ping Casper (satu switch) | ditolak | OK |
+| Lilith ping Casper (lintas cabang) | ditolak | OK |
+| Casper ping Balthasar | jalan | OK |
+| Casper ping Lilith | jalan | OK |
+| TCP 5000 dari Balthasar (pesan `ghost-alive-*` diterima) | layanan hidup | OK |
+| iptables: policy DROP + lo/established/dport-5000 | sesuai desain | OK |
+
+![balthasar casper](assets/soal11-balthasar-casper.png)
+
+![casper lilith](assets/soal11-casper-lilith.png)
+
+![tcp 5000](assets/soal11-tcp-5000.png)
+
+![iptables casper](assets/soal11-iptables-casper.png)
 
 ## Soal 12
 
-> Jalankan break_fw.sh di Magi-Casper. Casper tidak bisa ping 8.8.8.8, tidak bisa apt-get update, Unit-00 tidak bisa nc ke TCP 5000. Perbaiki tanpa membatalkan hardening: policy INPUT tetap DROP.
+> Jalankan break_fw.sh di Magi-Casper. Casper tidak bisa ping 8.8.8.8 dan tidak bisa apt-get update. Unit-00 juga tidak bisa menyambung ke TCP 5000 Casper. Ping ke Casper tetap ditolak, dan itu memang benar. Perbaiki tanpa membatalkan tujuan hardening: Casper tetap menolak semua lalu lintas masuk yang tidak diizinkan, dan policy INPUT tetap DROP.
 
 ### Konfigurasi
 
-*(akan diisi)*
+Script sabotase asisten dijalankan tanpa dibaca (`soal12.py break`). Gejala direproduksi (`symptom`): Casper gagal ping 8.8.8.8, gagal apt-get update, Unit-00 gagal menyambung TCP 5000 — sementara ping ke Casper tetap ditolak.
+
+Diagnosis (`diagnose` — chain INPUT dibandingkan terhadap desain soal 11) menemukan **tiga perubahan**:
+
+| # | Temuan | Efek |
+|---|---|---|
+| 1 | Rule `ESTABLISHED,RELATED` dihapus | Balasan ping/apt Casper tidak diterima — ping 8.8.8.8 dan apt-get update gagal |
+| 2 | Rule `--dport 5000` dihapus | Unit-00 (dan siapa pun) tidak bisa menyambung ke layanan MAGI |
+| 3 | `DROP icmp` disisipkan di posisi 2 | Ping ditolak eksplisit — narasi "ping tetap ditolak, dan itu memang benar" terpenuhi, tapi lewat rule DROP sabotase, bukan policy DROP hardening |
+
+Pemulihan (`restore`) membangun ulang chain INPUT **secara deterministik sesuai desain**: flush seluruh rule `-A INPUT` → `iptables -P INPUT DROP` → pasang ulang lo / established / dport-5000 → `conntrack -F`. Pendekatan rebuild ini menjamin dua hal sekaligus: rule sabotase apa pun yang menempel ikut terbuang, dan **hardening tidak pernah diangkat** — policy DROP utuh dari awal sampai akhir, jadi "perbaiki tanpa membatalkan tujuan hardening" terpenuhi secara konstruksi.
+
+**Alat per-soal** (`soal12.py` + `verify_soal12.py`):
+
+| Fase | Node | Command yang dijalankan | Cek |
+|---|---|---|---|
+| `break <file>` | Magi-Casper | push file asisten → `sh /root/break_fw.sh` | isi tidak dibaca |
+| `symptom` | Casper + Unit-00 | `ping -c 3 8.8.8.8`, `apt-get update`, `nc 10.70.4.58 5000` dari Unit-00, `ping` dari Balthasar | tiga gejala gagal + hardening tetap menolak |
+| `diagnose` | Magi-Casper | `iptables -S INPUT` + `iptables -L INPUT -v -n --line-numbers` + `conntrack -C` | diff vs desain soal-11: allow hilang, rule liar, urutan |
+| `restore` | Magi-Casper | `iptables -D INPUT 1` hingga habis → `-P INPUT DROP` → 3 allow → `conntrack -F` | rebuild deterministik, policy DROP utuh |
+| `verify` | Casper + Unit-00 + Balthasar | `nc` 5000 (pesan diterima), `apt-get update`, `ping 8.8.8.8`, `ping` dari Balthasar, `iptables -S INPUT` | 5 pemeriksaan: layanan pulih, keluar jalan, hantu utuh, iptables persis desain |
 
 ### Verifikasi
 
-*(akan diisi)*
+5/5 lolos ([`bukti/soal12/`](bukti/soal12) — `symptom.txt`, `diagnose.txt`, `unit00-nc5000.txt`, `apt-update.txt`, `ping-8.txt`, `ghost-intact.txt`, `iptables.txt`, ringkasan):
+
+| Uji | Hasil |
+|---|---|
+| Unit-00 → nc Casper:5000 (pesan `soal12-ok-*` diterima) | OK |
+| apt-get update di Casper | OK |
+| Casper → ping 8.8.8.8 | OK |
+| Balthasar ping Casper (hardening utuh — tetap hantu) | GAGAL (benar) |
+| iptables persis desain: policy DROP + tepat 3 allow | OK |
+
+![symptom](assets/soal12-symptom.png)
+
+![diagnose](assets/soal12-diagnose.png)
+
+![diagnose](assets/soal12-restore.png)
+
+![verify](assets/soal12-verify.png)
 
 ## Soal 13
 
@@ -662,5 +729,5 @@ Setelah pemulihan ([`bukti/soal10/`](bukti/soal10) — `symptom.txt`, `diagnose.
 | `bukti/soal3/` | `ip route show` 17 router (48 rute terverifikasi), IP sementara node uji, 6 ping bukti |
 | `bukti/soal4/` | Rule NAT Gendo, ping internet/DNS Armisael & Lilith, counter MASQUERADE per flow |
 | `gns3/` | Export project GNS3 *(menyusul di akhir pengerjaan)* |
-| `assets/soal_9_scripts/`, `assets/soal_10_scripts/` | Script eksekutor & verifikasi soal sabotase (9–10) |
+| `assets/soal_9_scripts/` … `soal_12_scripts/` | Script eksekutor & verifikasi soal sabotase & keamanan (9–12) |
 | Spreadsheet | [Modul 5 - Operation Geofront - K-13](https://docs.google.com/spreadsheets/d/1MhwS-NdOhFuMhcFcdckIFui4IpnK9L1RyFxM_VXH_7U) |

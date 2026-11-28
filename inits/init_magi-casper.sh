@@ -41,10 +41,24 @@ if ! dpkg -s netcat-traditional >/dev/null 2>&1 || ! dpkg -s iptables >/dev/null
     DEBIAN_FRONTEND=noninteractive apt-get install -y -qq netcat-traditional iptables >/dev/null 2>&1 || true
 fi
 if ! ss -ltn | grep -q ':5000 '; then
-    setsid nohup sh -c 'while true; do nc -l -p 5000 >> /root/recv-5000.txt 2>&1; done' >/dev/null 2>&1 &
+    (setsid sh -c 'while true; do nc -l -p 5000 >> /root/recv-5000.txt 2>&1; done' </dev/null >/dev/null 2>&1 &)
     sleep 1
 fi
 ss -ltn | grep -q ':5000 ' || echo INIT_FAIL:listen-5000
+
+# 6. soal 11: Casper jadi hantu - tidak ada yang boleh
+# mem-ping Casper (termasuk tetangga satu switch), tapi
+# Casper boleh mem-ping keluar dan layanan TCP 5000 tetap
+# hidup. Policy INPUT DROP; echo-request masuk tidak match
+# allow mana pun -> dibuang; balasan ping KELUAR Casper
+# kembali sebagai ESTABLISHED -> diterima.
+iptf() { iptables -C $@ 2>/dev/null || iptables -A $@; }
+iptables -P INPUT DROP
+iptf INPUT -i lo -j ACCEPT
+iptf INPUT -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+iptf INPUT -p tcp --dport 5000 -j ACCEPT
+iptables -S INPUT | grep -q -- "-P INPUT DROP" || echo "INIT_FAIL:ghost-policy"
+iptables -S INPUT | grep -q "dport 5000" || echo "INIT_FAIL:ghost-5000"
 
 log "ip -br addr:"
 ip -br addr show

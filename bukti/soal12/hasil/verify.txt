@@ -1,0 +1,41 @@
+# verifikasi soal 12 - 2026-11-28 20:19:58
+
+## Unit-00 nc Casper:5000
+kirim: RC=0
+
+recv:
+soal12-ok-201001
+soal12-ok-201730
+soal12-ok-201940
+
+
+## apt-get update
+Hit:3 http://deb.debian.org/debian-security trixie-security InRelease
+Reading package lists...
+
+
+## Casper ping 8.8.8.8
+PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=110 time=22.6 ms
+64 bytes from 8.8.8.8: icmp_seq=2 ttl=110 time=22.6 ms
+64 bytes from 8.8.8.8: icmp_seq=3 ttl=110 time=23.4 ms
+
+--- 8.8.8.8 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2002ms
+rtt min/avg/max/mdev = 22.568/22.863/23.440/0.407 ms
+
+
+## Balthasar ping Casper
+PING 10.70.4.58 (10.70.4.58) 56(84) bytes of data.
+
+--- 10.70.4.58 ping statistics ---
+3 packets transmitted, 0 received, 100% packet loss, time 2069ms
+
+
+
+## iptables -S INPUT
+-P INPUT DROP
+-A INPUT -i lo -j ACCEPT
+-A INPUT -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+-A INPUT -p tcp -m tcp --dport 5000 -j ACCEPT
+

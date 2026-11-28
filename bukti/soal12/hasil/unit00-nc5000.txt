@@ -1,0 +1,9 @@
+# pesan: soal12-ok-201940
+# kirim:
+RC=0
+
+# recv:
+soal12-ok-201001
+soal12-ok-201730
+soal12-ok-201940
+

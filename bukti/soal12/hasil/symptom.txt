@@ -1,0 +1,26 @@
+# Gejala soal 12 - 2026-11-28 20:06:26
+
+## Casper ping 8.8.8.8
+PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
+
+--- 8.8.8.8 ping statistics ---
+3 packets transmitted, 0 received, 100% packet loss, time 2052ms
+
+
+
+## apt-get update
+W: Failed to fetch http://deb.debian.org/debian-security/dists/trixie-security/InRelease  Temporary failure resolving 'deb.debian.org'
+W: Some index files failed to download. They have been ignored, or old ones used instead.
+
+
+## Unit-00 nc Casper:5000
+RC=1
+
+
+## Balthasar ping Casper
+PING 10.70.4.58 (10.70.4.58) 56(84) bytes of data.
+
+--- 10.70.4.58 ping statistics ---
+3 packets transmitted, 0 received, 100% packet loss, time 2026ms
+
+

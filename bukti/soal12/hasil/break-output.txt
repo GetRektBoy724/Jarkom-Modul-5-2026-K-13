@@ -1,0 +1,4 @@
+# output break_fw.sh di Magi-Casper
+Script sudah dirusak
+RC=0
+
