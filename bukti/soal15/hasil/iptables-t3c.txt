@@ -1,0 +1,2 @@
+-P INPUT ACCEPT
+-A INPUT -p icmp -m icmp --icmp-type 8 -m hashlimit --hashlimit-above 5/sec --hashlimit-burst 5 --hashlimit-mode srcip --hashlimit-name t3cping -j DROP

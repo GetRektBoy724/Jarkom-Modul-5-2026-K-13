@@ -1,0 +1,6 @@
+# ping -i 0.1 -c 50 dari Lilith
+--- 10.70.4.106 ping statistics ---
+50 packets transmitted, 30 received, 40% packet loss, time 5081ms
+rtt min/avg/max/mdev = 0.507/1.000/1.756/0.337 ms
+
+# counter DROP: 20 -> 40

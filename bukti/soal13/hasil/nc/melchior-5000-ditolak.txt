@@ -1,0 +1,4 @@
+# melchior-5000-ditolak: Magi-Melchior -> 10.70.4.59:5000 (harapan: DITOLAK SEKETIKA)
+# durasi: 0.5s
+RC=1
+

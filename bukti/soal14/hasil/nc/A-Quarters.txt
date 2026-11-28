@@ -1,0 +1,15 @@
+## Quarters (A-cocok)
+### ping
+PING 10.70.3.195 (10.70.3.195) 56(84) bytes of data.
+64 bytes from 10.70.3.195: icmp_seq=1 ttl=59 time=1.49 ms
+64 bytes from 10.70.3.195: icmp_seq=2 ttl=59 time=1.07 ms
+64 bytes from 10.70.3.195: icmp_seq=3 ttl=59 time=1.67 ms
+
+--- 10.70.3.195 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2002ms
+rtt min/avg/max/mdev = 1.074/1.410/1.673/0.250 ms
+
+### nc:80
+Welcome to Pen-Pen
+RC=0
+

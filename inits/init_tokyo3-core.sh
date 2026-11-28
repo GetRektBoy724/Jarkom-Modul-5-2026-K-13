@@ -81,6 +81,15 @@ sleep 1
 ss -ltn | grep -q ':80 ' || echo INIT_FAIL:serve-80
 ss -ltn | grep -q ':8080 ' || echo INIT_FAIL:serve-8080
 
+# 6. soal 15: banjir ping - Tokyo3-Core hanya menjawab
+# maksimal 5 ping per detik; kelebihan dibuang.
+# Rule hanya menyentuh INPUT echo-request (ping MASUK);
+# ping keluar dari Tokyo3-Core tak terbatas (OUTPUT bebas).
+iptl() { iptables -C $@ 2>/dev/null || iptables -A $@; }
+iptl INPUT -p icmp --icmp-type echo-request -m hashlimit --hashlimit-name t3cping --hashlimit-above 5/second --hashlimit-burst 5 --hashlimit-mode srcip -j DROP
+# counter rule naik saat banjir ping - bukti pembuangan
+iptables -S INPUT | grep -q "hashlimit" || echo "INIT_FAIL:ratelimit"
+
 log "ip -br addr:"
 ip -br addr show
 log "done."

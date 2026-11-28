@@ -1,0 +1,15 @@
+## Lilith (A-cocok)
+### ping
+PING 10.70.3.195 (10.70.3.195) 56(84) bytes of data.
+64 bytes from 10.70.3.195: icmp_seq=1 ttl=61 time=2.18 ms
+64 bytes from 10.70.3.195: icmp_seq=2 ttl=61 time=0.884 ms
+64 bytes from 10.70.3.195: icmp_seq=3 ttl=61 time=0.787 ms
+
+--- 10.70.3.195 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2053ms
+rtt min/avg/max/mdev = 0.787/1.283/2.180/0.635 ms
+
+### nc:80
+Welcome to Pen-Pen
+RC=0
+

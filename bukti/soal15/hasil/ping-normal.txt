@@ -1,0 +1,7 @@
+# ping normal (1 pkt tiap 5s)
+sampel1:
+rtt min/avg/max/mdev = 1.235/1.235/1.235/0.000 ms
+
+sampel2:
+rtt min/avg/max/mdev = 1.035/1.035/1.035/0.000 ms
+

@@ -1,0 +1,4 @@
+# ping keluar dari Tokyo3-Core
+10 packets transmitted, 10 received, 0% packet loss, time 927ms
+rtt min/avg/max/mdev = 0.658/0.941/1.576/0.247 ms
+

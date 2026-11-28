@@ -1,0 +1,9 @@
+-P INPUT ACCEPT
+-A INPUT -i lo -j ACCEPT
+-A INPUT -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+-A INPUT -s 10.70.4.58/32 -p tcp -m multiport --dports 5000,5001 -j ACCEPT
+-A INPUT -s 10.70.4.66/32 -p tcp -m multiport --dports 5000,5001 -j ACCEPT
+-A INPUT -s 10.70.4.67/32 -p tcp -m multiport --dports 5000,5001 -j ACCEPT
+-A INPUT -s 10.70.4.68/32 -p tcp -m multiport --dports 5000,5001 -j ACCEPT
+-A INPUT -s 10.70.3.130/32 -p tcp -m multiport --dports 5000,5001 -j ACCEPT
+-A INPUT -p tcp -m multiport --dports 5000,5001 -j REJECT --reject-with tcp-reset

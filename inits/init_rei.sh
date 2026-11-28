@@ -26,7 +26,7 @@ iface eth0 inet static
 auto eth1
 iface eth1 inet static
     address 10.70.0.1
-    netmask 255.255.252.0
+    netmask 255.255.254.0
 
 EOF
 log "wrote /etc/network/interfaces"

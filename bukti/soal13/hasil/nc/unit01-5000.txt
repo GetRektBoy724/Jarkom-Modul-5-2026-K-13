@@ -1,0 +1,4 @@
+# unit01-5000: Unit-01 -> 10.70.4.59:5000 (harapan: OK)
+# durasi: 3.5s
+RC=0
+

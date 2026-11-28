@@ -1,0 +1,4 @@
+# sachiel-5000: Sachiel -> 10.70.4.59:5000 (harapan: OK)
+# durasi: 3.5s
+RC=0
+

@@ -554,7 +554,7 @@ Semantik "hantu" tercapai lewat dua sisi rule yang sama:
 
 ### Verifikasi
 
-6/6 uji lolos ([`bukti/soal11/`](bukti/soal11) — `ping/`, `tcp-5000.txt`, `iptables-casper.txt`, ringkasan):
+Verifikasi dikerjakan manual dari console node (bukti teks tiap uji di [`bukti/soal11/`](bukti/soal11) — `ping/`, `tcp-5000.txt`, `iptables-casper.txt`). 6/6 uji lolos:
 
 | Uji | Harapan | Hasil |
 |---|---|---|
@@ -623,39 +623,155 @@ Pemulihan (`restore`) membangun ulang chain INPUT **secara deterministik sesuai 
 
 ## Soal 13
 
-> Hanya Casper dan semua Pilot yang boleh menyambung TCP 5000/5001 Balthasar; node lain ditolak seketika. Balthasar tetap harus bisa ping 8.8.8.8.
+> Brankas Balthasar: hanya Casper dan semua Pilot yang boleh menyambung ke TCP 5000 dan 5001. Node lain, termasuk yang satu switch, harus langsung ditolak di kedua port itu, bukan dibiarkan menggantung sampai timeout. Lalu lintas lain tidak boleh terganggu. Balthasar tetap harus bisa ping 8.8.8.8 dan menerima balasannya.
 
 ### Konfigurasi
 
-*(akan diisi)*
+Firewall vault dipasang di init Magi-Balthasar (blok `# 6. soal 13`). Prinsip: **rule TCP ter-scope hanya untuk port 5000/5001** — lalu lintas lain (ICMP, port lain, koneksi keluar) tidak pernah tersentuh, dan policy chain tetap default ACCEPT:
+
+```sh
+iptv INPUT -i lo -j ACCEPT
+iptv INPUT -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT   # balasan ping 8.8.8.8
+iptv INPUT -s 10.70.4.58/32  -p tcp -m multiport --dports 5000,5001 -j ACCEPT  # Casper
+iptv INPUT -s 10.70.4.66/32  -p tcp -m multiport --dports 5000,5001 -j ACCEPT  # Unit-01
+iptv INPUT -s 10.70.4.67/32  -p tcp -m multiport --dports 5000,5001 -j ACCEPT  # Unit-02
+iptv INPUT -s 10.70.4.68/32  -p tcp -m multiport --dports 5000,5001 -j ACCEPT  # Unit-00
+iptv INPUT -s 10.70.3.130/32 -p tcp -m multiport --dports 5000,5001 -j ACCEPT # Sachiel
+iptv INPUT -p tcp -m multiport --dports 5000,5001 -j REJECT --reject-with tcp-reset
+```
+
+Tiga keputusan desain: (1) **urutan** — lima allow spesifik dulu, REJECT umum terakhir, sehingga packet traversal mengizinkan Casper+Pilot sebelum menolak dunia; (2) **REJECT `--reject-with tcp-reset`** memenuhi "ditolak seketika" — penolak terasa sebagaimana koneksi refused, bukan diam sampai timeout; (3) **multiport** `5000,5001` dalam satu rule per sumber menjaga tabel ringkas.
+
+Verifikasi dikerjakan manual dari console node (bukti teks tiap uji disimpan di [`bukti/soal13/nc/`](bukti/soal13/nc)):
+
+| Uji | Node | Command | Hasil yang diharapkan |
+|---|---|---|---|
+| Pilot & Casper masuk | Unit-01 (:5000, :5001), Sachiel (:5000), Casper (:5000) | `printf 'pesan\n' \| nc -w 3 10.70.4.59 <port>` | terkirim, dan pesan tercatat di `recv-<port>.txt` Balthasar |
+| Lainnya ditolak seketika | Lilith (:5000, :5001), Melchior (:5000) | idem | koneksi ditolak seketika (reset, bukan menggantung) |
+| Lalu lintas lain utuh | Lilith → Balthasar; Balthasar → 8.8.8.8 | `ping -c 3` | ICMP lolos; internet + balasan jalan |
 
 ### Verifikasi
 
-*(akan diisi)*
+9/9 uji lolos ([`bukti/soal13/`](bukti/soal13) — `nc/` per uji lengkap dengan durasi, `iptables-balthasar.txt`, ringkasan):
+
+| Uji | Hasil |
+|---|---|
+| Unit-01 → :5000 dan :5001 (Pilot) | OK (pesan diterima) |
+| Sachiel → :5000 (Pilot) | OK |
+| Casper → :5000 (satu-satunya non-Pilot) | OK |
+| Lilith → :5000 dan :5001 | DITOLAK dalam 0.5s (seketika) |
+| Melchior → :5000 (satu switch) | DITOLAK dalam 0.5s (seketika) |
+| ping Lilith → Balthasar (ICMP tak tersentuh) | OK |
+| ping Balthasar → 8.8.8.8 + balasan | OK |
+
+![pilot masuk](assets/soal13-pilot-masuk.png)
+
+![ditolak seketika](assets/soal13-ditolak-seketika.png)
+
+![tak terganggu](assets/soal13-tak-terganggu.png)
 
 ## Soal 14
 
-> Pen-Pen hanya bisa dihubungi sesuai jadwal: Pilot 08.00-16.00 Senin-Jumat, Staf Geofront 17.00-23.00 tiap hari, Terduga Dummy System tidak pernah, Lainnya bebas. Jadwal sebagai variabel di awal script; iptables membaca UTC (WIB-7).
+> Pen-Pen hanya boleh dihubungi sesuai jadwal: Pilot 08.00-16.00 Senin-Jumat, Staf Geofront 17.00-23.00 setiap hari, Terduga Dummy System tidak pernah, Lainnya bebas. Jadwal disimpan sebagai variabel PILOT_START, PILOT_STOP, PILOT_DAYS, STAF_START, STAF_STOP di awal script. iptables membaca jam UTC, 7 jam lebih lambat dari WIB.
 
 ### Konfigurasi
 
-*(akan diisi)*
+Jadwal dipasang di init Pen-Pen (blok `# 6. soal 14`). Rule hidup di chain khusus **`PP_SCHED`** yang di-flush setiap eksekusi — sehingga mengubah variabel lalu re-run menerapkan jadwal baru bersih tanpa rule lama menumpuk. Variabel di awal blok sesuai ketentuan soal, dapat dioverride lewat env untuk pengujian:
+
+```sh
+PILOT_START=${PILOT_START:-01:00}            # 08.00 WIB = 01.00 UTC
+PILOT_STOP=${PILOT_STOP:-09:00}              # 16.00 WIB = 09.00 UTC
+PILOT_DAYS=${PILOT_DAYS:-Mon,Tue,Wed,Thu,Fri}
+STAF_START=${STAF_START:-10:00}             # 17.00 WIB = 10.00 UTC
+STAF_STOP=${STAF_STOP:-16:00}               # 23.00 WIB = 16.00 UTC
+
+iptables -N PP_SCHED 2>/dev/null || true
+iptables -F PP_SCHED
+iptables -C INPUT -j PP_SCHED 2>/dev/null || iptables -A INPUT -j PP_SCHED
+```
+
+Isi chain sesuai urutan kategori (hanya `icmp` dan `tcp --dport 80` — dua lalu lintas yang dibatasi soal):
+
+| Kategori | Anggota | Rule |
+|---|---|---|
+| Terduga Dummy System | Dummy-Plug, Entry-Plug, Spy | `DROP` icmp + tcp:80 — tidak pernah |
+| Pilot | Unit-01, Unit-02, Unit-00, Sachiel | `-m time --timestart $PILOT_START --timestop $PILOT_STOP --weekdays "$PILOT_DAYS" -j ACCEPT` untuk icmp & tcp:80, lalu `DROP` untuk sisanya |
+| Staf Geofront | Lilith, Adam | `-m time --timestart $STAF_START --timestop $STAF_STOP -j ACCEPT` (tiap hari), lalu `DROP` |
+| Lainnya | semua node di luar kategori | tidak match PP_SCHED → RETURN → tidak dibatasi |
+
+Konversi WIB→UTC diperhitungkan langsung pada nilai default: 08.00 WIB = 01.00 UTC, 16.00 WIB = 09.00 UTC, 17.00 WIB = 10.00 UTC, 23.00 WIB = 16.00 UTC.
 
 ### Verifikasi
 
-*(akan diisi)*
+Verifikasi dikerjakan manual dari console node (bukti teks tiap uji di [`bukti/soal14/nc/`](bukti/soal14/nc)). Dua kondisi diuji sesuai perintah soal — variabel diubah agar jadwal cocok dengan jam pengujian, lalu agar tidak cocok:
+
+**Kondisi A — jadwal COCOK** (window mencakup jam uji, hari uji ikut diaktifkan; jam UTC Pen-Pen saat uji: `14:25 Sat`):
+
+| Pengirim | Command | Hasil |
+|---|---|---|
+| Unit-01 (Pilot) | `ping 10.70.3.195` + `nc 10.70.3.195 80` | diizinkan — ping 0% loss, `nc` dijawab `Welcome to Pen-Pen` |
+| Lilith (Staf) | idem | diizinkan |
+| Spy (Dummy System) | idem | **DITOLAK** — tidak pernah, di jadwal apa pun |
+| Quarters (Lainnya) | idem | **bebas** — tak terpengaruh jadwal |
+
+**Kondisi B — jadwal TIDAK COCOK** (window dipindah ke jam lain):
+
+| Pengirim | Hasil |
+|---|---|
+| Unit-01 (Pilot) | **DITOLAK** — di luar jam pilot |
+| Lilith (Staf) | **DITOLAK** — di luar jam staf |
+| Spy (Dummy System) | **DITOLAK** |
+| Quarters (Lainnya) | **tetap bebas** |
+
+Setelah pengujian, jadwal default dipulihkan (re-run init tanpa env override; chain ter-flush lalu diisi default). Isi chain `PP_SCHED` versi default terdokumentasi di [`bukti/soal14/pp-sched.txt`](bukti/soal14/pp-sched.txt).
+
+![kondisi a](assets/soal14-kondisi-a.png)
+
+![kondisi b](assets/soal14-kondisi-b.png)
+
+![pp sched](assets/soal14-pp-sched.png)
 
 ## Soal 15
 
-> Batasi Tokyo3-Core menjawab maksimal 5 ping per detik, buang kelebihannya, tanpa mengganggu ping di bawah batas dan ping keluar Tokyo3-Core.
+> Banjir ping di pusat komando: batasi Tokyo3-Core agar hanya menjawab maksimal 5 ping per detik, dan buang kelebihannya. Aturan tidak boleh mengganggu ping di bawah batas, tidak boleh membatasi ping keluar Tokyo3-Core. Pastikan rule mengenai paket yang dituju; periksa urutan rule dan jenis paketnya.
 
 ### Konfigurasi
 
-*(akan diisi)*
+Rate limit dipasang di init Tokyo3-Core (blok `# 6. soal 15`):
+
+```sh
+iptl INPUT -p icmp --icmp-type echo-request -m hashlimit \
+  --hashlimit-name t3cping --hashlimit-above 5/second \
+  --hashlimit-burst 5 --hashlimit-mode srcip -j DROP
+```
+
+Empat keputusan sesuai tuntutan soal:
+
+1. **Rule mengenai paket yang dituju**: match eksplisit `-p icmp --icmp-type echo-request` — hanya permintaan ping **masuk**; jenis paket lain tak tersentuh.
+2. **Urutan & chain**: rule di chain INPUT (tujuan Tokyo3-Core), sebelum policy ACCEPT — paket banjir di-DROP, paket di bawah limit lolos.
+3. **Ping di bawah batas tak terganggu**: `--hashlimit-above 5/second` hanya menjaring di atas 5/detik; trafik jarang dijawab normal.
+4. **Ping keluar tak terbatas**: rule hanya ada di INPUT — chain OUTPUT tidak tersentuh, sehingga burst ping dari Tokyo3-Core sendiri bebas.
+
+`--hashlimit-mode srcip` membuat limit dihitung per alamat sumber (banjir dari satu node tidak menyita jatah node lain), dan counter rule menjadi bukti pembuangan yang diminta soal.
 
 ### Verifikasi
 
-*(akan diisi)*
+Verifikasi dikerjakan manual dari console node (bukti teks di [`bukti/soal15/`](bukti/soal15)):
+
+| Uji | Command | Hasil |
+|---|---|---|
+| Banjir ping rapat | dari Lilith: `ping -i 0.1 -c 50 10.70.4.106` | dijawab **30/50** — sebagian hilang (20 dibuang) |
+| Counter pembuangan naik | di Tokyo3-Core: `nft list ruleset` (baris meter `t3cping`) | counter DROP **0 → 20 → 40** naik tiap banjir |
+| Ping normal tak terganggu | dari Lilith: `ping -c 1` (1 paket/5 detik, dua sampel) | **semua dijawab** |
+| Ping keluar tak terbatas | dari Tokyo3-Core: `ping -i 0.1 -c 10 10.70.4.74` | **10/10 dijawab** |
+
+Catatan teknis yang didokumentasikan: counter live terbaca dari sisi nft (`nft list ruleset`) — tampilan `iptables -L -v` pada stack iptables-nft menampilkan counter beku; dan meter hashlimit pasca-banjir besar memerlukan ±45 detik sebelum menerima kembali — sesuai perilaku token bucket.
+
+![banjir](assets/soal15-banjir.png)
+
+![counter](assets/soal15-counter.png)
+
+![ping normal](assets/soal15-ping-normal.png)
 
 ## Soal 16
 
@@ -729,5 +845,5 @@ Pemulihan (`restore`) membangun ulang chain INPUT **secara deterministik sesuai 
 | `bukti/soal3/` | `ip route show` 17 router (48 rute terverifikasi), IP sementara node uji, 6 ping bukti |
 | `bukti/soal4/` | Rule NAT Gendo, ping internet/DNS Armisael & Lilith, counter MASQUERADE per flow |
 | `gns3/` | Export project GNS3 *(menyusul di akhir pengerjaan)* |
-| `assets/soal_9_scripts/` … `soal_12_scripts/` | Script eksekutor & verifikasi soal sabotase & keamanan (9–12) |
+| `assets/soal_9_scripts/`, `assets/soal_10_scripts/`, `assets/soal_12_scripts/` | Script eksekutor & verifikasi soal sabotase (9, 10, 12) |
 | Spreadsheet | [Modul 5 - Operation Geofront - K-13](https://docs.google.com/spreadsheets/d/1MhwS-NdOhFuMhcFcdckIFui4IpnK9L1RyFxM_VXH_7U) |

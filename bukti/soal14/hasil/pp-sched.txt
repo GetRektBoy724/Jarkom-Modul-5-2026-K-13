@@ -1,0 +1,31 @@
+-N PP_SCHED
+-A PP_SCHED -s 10.70.4.51/32 -p icmp -j DROP
+-A PP_SCHED -s 10.70.4.51/32 -p tcp -m tcp --dport 80 -j DROP
+-A PP_SCHED -s 10.70.4.50/32 -p icmp -j DROP
+-A PP_SCHED -s 10.70.4.50/32 -p tcp -m tcp --dport 80 -j DROP
+-A PP_SCHED -s 10.70.4.102/32 -p icmp -j DROP
+-A PP_SCHED -s 10.70.4.102/32 -p tcp -m tcp --dport 80 -j DROP
+-A PP_SCHED -s 10.70.4.66/32 -p icmp -m time --timestart 01:00:00 --timestop 09:00:00 --weekdays Mon,Tue,Wed,Thu,Fri --datestop 2038-01-19T03:14:07 -j ACCEPT
+-A PP_SCHED -s 10.70.4.66/32 -p tcp -m tcp --dport 80 -m time --timestart 01:00:00 --timestop 09:00:00 --weekdays Mon,Tue,Wed,Thu,Fri --datestop 2038-01-19T03:14:07 -j ACCEPT
+-A PP_SCHED -s 10.70.4.66/32 -p icmp -j DROP
+-A PP_SCHED -s 10.70.4.66/32 -p tcp -m tcp --dport 80 -j DROP
+-A PP_SCHED -s 10.70.4.67/32 -p icmp -m time --timestart 01:00:00 --timestop 09:00:00 --weekdays Mon,Tue,Wed,Thu,Fri --datestop 2038-01-19T03:14:07 -j ACCEPT
+-A PP_SCHED -s 10.70.4.67/32 -p tcp -m tcp --dport 80 -m time --timestart 01:00:00 --timestop 09:00:00 --weekdays Mon,Tue,Wed,Thu,Fri --datestop 2038-01-19T03:14:07 -j ACCEPT
+-A PP_SCHED -s 10.70.4.67/32 -p icmp -j DROP
+-A PP_SCHED -s 10.70.4.67/32 -p tcp -m tcp --dport 80 -j DROP
+-A PP_SCHED -s 10.70.4.68/32 -p icmp -m time --timestart 01:00:00 --timestop 09:00:00 --weekdays Mon,Tue,Wed,Thu,Fri --datestop 2038-01-19T03:14:07 -j ACCEPT
+-A PP_SCHED -s 10.70.4.68/32 -p tcp -m tcp --dport 80 -m time --timestart 01:00:00 --timestop 09:00:00 --weekdays Mon,Tue,Wed,Thu,Fri --datestop 2038-01-19T03:14:07 -j ACCEPT
+-A PP_SCHED -s 10.70.4.68/32 -p icmp -j DROP
+-A PP_SCHED -s 10.70.4.68/32 -p tcp -m tcp --dport 80 -j DROP
+-A PP_SCHED -s 10.70.3.130/32 -p icmp -m time --timestart 01:00:00 --timestop 09:00:00 --weekdays Mon,Tue,Wed,Thu,Fri --datestop 2038-01-19T03:14:07 -j ACCEPT
+-A PP_SCHED -s 10.70.3.130/32 -p tcp -m tcp --dport 80 -m time --timestart 01:00:00 --timestop 09:00:00 --weekdays Mon,Tue,Wed,Thu,Fri --datestop 2038-01-19T03:14:07 -j ACCEPT
+-A PP_SCHED -s 10.70.3.130/32 -p icmp -j DROP
+-A PP_SCHED -s 10.70.3.130/32 -p tcp -m tcp --dport 80 -j DROP
+-A PP_SCHED -s 10.70.4.74/32 -p icmp -m time --timestart 10:00:00 --timestop 16:00:00 --datestop 2038-01-19T03:14:07 -j ACCEPT
+-A PP_SCHED -s 10.70.4.74/32 -p tcp -m tcp --dport 80 -m time --timestart 10:00:00 --timestop 16:00:00 --datestop 2038-01-19T03:14:07 -j ACCEPT
+-A PP_SCHED -s 10.70.4.74/32 -p icmp -j DROP
+-A PP_SCHED -s 10.70.4.74/32 -p tcp -m tcp --dport 80 -j DROP
+-A PP_SCHED -s 10.70.4.75/32 -p icmp -m time --timestart 10:00:00 --timestop 16:00:00 --datestop 2038-01-19T03:14:07 -j ACCEPT
+-A PP_SCHED -s 10.70.4.75/32 -p tcp -m tcp --dport 80 -m time --timestart 10:00:00 --timestop 16:00:00 --datestop 2038-01-19T03:14:07 -j ACCEPT
+-A PP_SCHED -s 10.70.4.75/32 -p icmp -j DROP
+-A PP_SCHED -s 10.70.4.75/32 -p tcp -m tcp --dport 80 -j DROP

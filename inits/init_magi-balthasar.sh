@@ -41,15 +41,30 @@ if ! dpkg -s netcat-traditional >/dev/null 2>&1 || ! dpkg -s iptables >/dev/null
     DEBIAN_FRONTEND=noninteractive apt-get install -y -qq netcat-traditional iptables >/dev/null 2>&1 || true
 fi
 if ! ss -ltn | grep -q ':5000 '; then
-    setsid nohup sh -c 'while true; do nc -l -p 5000 >> /root/recv-5000.txt 2>&1; done' >/dev/null 2>&1 &
+    (setsid sh -c 'while true; do nc -l -p 5000 >> /root/recv-5000.txt 2>&1; done' </dev/null >/dev/null 2>&1 &)
     sleep 1
 fi
 ss -ltn | grep -q ':5000 ' || echo INIT_FAIL:listen-5000
 if ! ss -ltn | grep -q ':5001 '; then
-    setsid nohup sh -c 'while true; do nc -l -p 5001 >> /root/recv-5001.txt 2>&1; done' >/dev/null 2>&1 &
+    (setsid sh -c 'while true; do nc -l -p 5001 >> /root/recv-5001.txt 2>&1; done' </dev/null >/dev/null 2>&1 &)
     sleep 1
 fi
 ss -ltn | grep -q ':5001 ' || echo INIT_FAIL:listen-5001
+
+# 6. soal 13: brankas Balthasar - TCP 5000/5001 hanya
+# Casper + Pilot; sumber lain REJECT seketika (reset).
+# Lalu lintas lain tidak tersentuh (policy default).
+iptv() { iptables -C $@ 2>/dev/null || iptables -A $@; }
+iptv INPUT -i lo -j ACCEPT
+iptv INPUT -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+iptv INPUT -s 10.70.4.58/32 -p tcp -m multiport --dports 5000,5001 -j ACCEPT
+iptv INPUT -s 10.70.4.66/32 -p tcp -m multiport --dports 5000,5001 -j ACCEPT
+iptv INPUT -s 10.70.4.67/32 -p tcp -m multiport --dports 5000,5001 -j ACCEPT
+iptv INPUT -s 10.70.4.68/32 -p tcp -m multiport --dports 5000,5001 -j ACCEPT
+iptv INPUT -s 10.70.3.130/32 -p tcp -m multiport --dports 5000,5001 -j ACCEPT
+iptv INPUT -p tcp -m multiport --dports 5000,5001 -j REJECT --reject-with tcp-reset
+iptables -S INPUT | grep -q "reject-with tcp-reset" || echo "INIT_FAIL:vault-reject"
+[ "$(iptables -S INPUT | grep -c "multiport --dports 5000,5001.*ACCEPT")" -ge 5 ] || echo "INIT_FAIL:vault-allow"
 
 log "ip -br addr:"
 ip -br addr show
